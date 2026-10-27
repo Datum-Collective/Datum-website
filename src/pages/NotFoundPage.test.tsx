@@ -22,3 +22,14 @@ test('404.html is noindex with the right title', () => {
   expect(html).toContain('<title>Page not found · Datum Collective</title>');
   expect(html).toContain('src="/src/pages/not-found.tsx"');
 });
+
+test('shows a large decorative ASCII 404', () => {
+  const { container } = render(
+    <MotionProvider>
+      <NotFoundPage />
+    </MotionProvider>,
+  );
+  const art = container.querySelector('pre[aria-hidden="true"]');
+  expect(art).not.toBeNull();
+  expect(art!.textContent!.split('\n').length).toBeGreaterThanOrEqual(5);
+});

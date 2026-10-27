@@ -4,6 +4,16 @@ import { PageShell } from '../components/layout/PageShell';
 import { Container } from '../components/layout/Container';
 import { Label } from '../components/ui/Label';
 
+// Block-letter 404 in the same glyph family as the ASCII field.
+const ART = [
+  '##   ##   ######   ##   ##',
+  '##   ##  ##    ##  ##   ##',
+  '#######  ##    ##  #######',
+  '     ##  ##    ##       ##',
+  '     ##   ######        ##',
+].join('
+');
+
 const DESTINATIONS = [
   { label: 'Home', href: '/' },
   { label: 'RIFT', href: '/rift' },
@@ -13,8 +23,11 @@ const DESTINATIONS = [
 export const NotFoundPage: React.FC = () => (
   <PageShell>
     <Container className="py-16 md:py-24">
+      <pre aria-hidden="true" className="type-code mb-10 overflow-hidden text-[0.75rem] leading-tight text-accent sm:text-sm">
+        {ART}
+      </pre>
       <Label accent as="p" className="mb-6">
-        404
+        Error 404
       </Label>
       <h1 className="type-display text-text-primary">This page doesn't exist</h1>
       <p className="type-lead measure mt-6 text-text-secondary">The link may be old or mistyped.</p>

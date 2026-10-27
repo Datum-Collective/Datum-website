@@ -21,7 +21,7 @@ test('nav marks Collective as the current page and the h1 matches', () => {
 test('sections exist in order with shareable ids', () => {
   renderPage();
   const ids = [...document.querySelectorAll('main section[id]')].map((s) => s.id);
-  expect(ids).toEqual(['principles', 'how-we-work', 'members', 'epochs']);
+  expect(ids).toEqual(['principles', 'contribute', 'members', 'epochs']);
 });
 
 test('renders 8 member cards with no commit counts or badges', () => {
@@ -55,4 +55,30 @@ test('member names are h3 under the Members h2 (no skipped level)', () => {
   const members = document.getElementById('members')!;
   expect(within(members).getAllByRole('heading', { level: 3 })).toHaveLength(8);
   expect(within(members).queryAllByRole('heading', { level: 4 })).toHaveLength(0);
+});
+
+test('intro restores the original collective description', () => {
+  renderPage();
+  expect(screen.getByText(/focused on autonomous systems, verification runtimes, and developer tooling/)).toBeInTheDocument();
+});
+
+test('principles restore Purpose, Philosophy and Structure with their tags', () => {
+  renderPage();
+  const section = document.getElementById('principles')!;
+  for (const title of ['Verification over prediction', 'Uncompromising craft', 'Distributed guild'])
+    expect(within(section).getByRole('heading', { name: title })).toBeInTheDocument();
+  expect(within(section).getByText(/Code is only as good as the tests that verify it./)).toBeInTheDocument();
+  expect(within(section).getByText(/zero vanity metrics, zero hollow marketing/)).toBeInTheDocument();
+  for (const tag of ['Focus: deterministic runtimes', 'Principle: radical transparency', 'Governance: RFC and peer review'])
+    expect(within(section).getByText(tag)).toBeInTheDocument();
+});
+
+test('contributing restores the original note and pull request link', () => {
+  renderPage();
+  const section = document.getElementById('contribute')!;
+  expect(within(section).getByText(/We welcome pull requests, RFCs, and bug reports/)).toBeInTheDocument();
+  expect(within(section).getByRole('link', { name: 'Open a pull request (opens in new tab)' })).toHaveAttribute(
+    'href',
+    'https://github.com/Datum-Collective/RIFT-coding-agent/pulls',
+  );
 });

@@ -4,18 +4,34 @@ import { Container } from '../components/layout/Container';
 import { Section } from '../components/layout/Section';
 import { SectionHeader } from '../components/layout/SectionHeader';
 import { Label } from '../components/ui/Label';
-import { Link } from '../components/ui/Link';
+import { Button } from '../components/ui/Button';
 import { MemberCard } from '../components/ui/MemberCard';
 import { Disclosure } from '../components/ui/Disclosure';
 import { NextStep } from '../components/ui/NextStep';
 import { members } from '../content/members';
 import { epochs } from '../content/epochs';
-import { ORG_URL } from '../content/site';
+import { ORG_URL, RIFT_REPO } from '../content/site';
 
+// The original About cards: Purpose, Philosophy, Structure.
 const PRINCIPLES = [
-  ['Verification over prediction', 'A tool is only as good as the checks that prove it works.'],
-  ['Open by default', 'Code, decisions, and mistakes are public. Everything ships under permissive licences.'],
-  ['No vanity metrics', "We report what's real, or nothing."],
+  {
+    tag: '[01 // Purpose]',
+    title: 'Verification over prediction',
+    body: 'Modern software engineering cannot rely on probabilistic text completion. Datum Collective develops tools that ground AI synthesis in compiler checks, regression test suites, and interactive runtime sandboxes. Code is only as good as the tests that verify it.',
+    footer: 'Focus: deterministic runtimes',
+  },
+  {
+    tag: '[02 // Philosophy]',
+    title: 'Uncompromising craft',
+    body: 'We maintain an engineering lab ethos: zero vanity metrics, zero hollow marketing, and complete transparent access to our codebases. Every tool is published under permissive open-source licenses and evaluated on raw execution reliability.',
+    footer: 'Principle: radical transparency',
+  },
+  {
+    tag: '[03 // Structure]',
+    title: 'Distributed guild',
+    body: 'Datum operates as an autonomous engineering collective. We coordinate around shared technical specifications, RFCs, and high-impact open source tools rather than conventional corporate hierarchies.',
+    footer: 'Governance: RFC and peer review',
+  },
 ];
 
 export const CollectivePage: React.FC = () => (
@@ -23,39 +39,42 @@ export const CollectivePage: React.FC = () => (
     <div className="border-b border-border">
       <Container className="py-16 md:py-24">
         <Label accent as="p" className="mb-6">
-          // The collective
+          // Engineering collective and systems lab
         </Label>
         <h1 className="type-display text-text-primary">Collective</h1>
         <p className="type-lead measure mt-6 text-text-secondary">
-          Datum is an independent engineering collective. We build open-source tools, decide in the open, and hold our
-          own work to the same standard we ask of our software: show the evidence.
+          Datum Collective is an independent engineering cooperative focused on autonomous systems, verification
+          runtimes, and developer tooling. We build open-source tools that validate their work against reality,
+          prioritizing deterministic testing, AST integrity, and verifiable output over generative rhetoric.
         </p>
       </Container>
     </div>
 
     <Section id="principles">
-      <SectionHeader id="principles" index="01" label="Principles" title="How we decide what's good" />
-      <div className="grid border-t border-border-strong md:grid-cols-3">
-        {PRINCIPLES.map(([title, body]) => (
-          <div key={title} className="border-b border-border-strong py-6 md:border-b-0 md:border-r md:px-6 md:first:pl-0 md:last:border-r-0">
-            <h3 className="type-h4 text-text-primary">{title}</h3>
-            <p className="type-body mt-2 text-text-secondary">{body}</p>
-          </div>
+      <SectionHeader id="principles" index="01" label="About" title="Purpose, philosophy, structure" />
+      <div className="grid gap-6 md:grid-cols-3">
+        {PRINCIPLES.map(({ tag, title, body, footer }) => (
+          <article key={title} className="flex flex-col border border-border-strong bg-surface-1 p-6">
+            <p className="type-label text-text-muted">{tag}</p>
+            <h3 className="type-h4 mt-2 text-text-primary">{title}</h3>
+            <p className="type-small mt-3 flex-1 text-text-secondary">{body}</p>
+            <p className="type-label mt-6 border-t border-border pt-3 text-accent">{footer}</p>
+          </article>
         ))}
       </div>
     </Section>
 
-    <Section id="how-we-work">
-      <SectionHeader id="how-we-work" index="02" label="How we work" title="Specs first, then code" />
+    <Section id="contribute">
+      <SectionHeader id="contribute" index="02" label="Contribute" title="Contributing to Datum projects" />
       <p className="type-body measure text-text-secondary">
-        We coordinate through written proposals (RFCs) and peer review, not job titles. Anyone can open a proposal; work
-        starts once it's been reviewed.
+        We welcome pull requests, RFCs, and bug reports directly via GitHub issues across our repositories. All
+        production code follows strict automated verification criteria.
       </p>
-      <p className="type-body mt-6">
-        <Link href={ORG_URL} external>
-          Read our proposals on GitHub
-        </Link>
-      </p>
+      <div className="mt-8">
+        <Button href={`${RIFT_REPO}/pulls`} external>
+          Open a pull request
+        </Button>
+      </div>
     </Section>
 
     <Section id="members">
