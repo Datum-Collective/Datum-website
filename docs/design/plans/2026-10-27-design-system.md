@@ -1,7 +1,5 @@
 # Datum Design System (Phase 1) Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Build the Datum design system in code. This means tokens, fonts, motion control, and the shared component set, all shown on a hidden `system.html` style guide page, while the current `index.html` page keeps working.
 
 **Architecture:** Tokens are CSS custom properties in Tailwind v4 `@theme`. Components are small React function components grouped into `ui/`, `layout/`, and `ascii/`. A `MotionProvider` is the single source of truth for animation. The old `useHoverEffects` hook becomes a thin adapter over it, so the current page keeps compiling until phase 2 rebuilds it. A second Vite entry renders the style guide.
@@ -12,7 +10,7 @@
 - `@fontsource/ibm-plex-sans` and `@fontsource/ibm-plex-mono` 5.3.0
 - Testing: Vitest 5, jsdom, Testing Library (`react` 16, `user-event` 14, `jest-dom` 7)
 
-**Spec:** `docs/superpowers/specs/2026-10-27-design-system-design.md`
+**Spec:** `docs/design/specs/2026-10-27-design-system-design.md`
 
 ## Global Constraints
 
@@ -512,7 +510,7 @@
 ### Task 13: In-browser verification
 
 **Files:**
-- Create: `.claude/launch.json` (config name `datum-dev`, `npm run dev`, port 3000)
+- Start the dev server with `npm run dev` (port 3000)
 - Fix any component files that a failing check below points to.
 
 **Interfaces:**
