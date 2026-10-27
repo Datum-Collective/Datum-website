@@ -22,3 +22,13 @@ export interface Channel {
   href: string;
   icon: LucideIcon;
 }
+
+export interface Epoch {
+  id: string;
+  tag: string;
+  title: string;
+  period: string;
+  current: boolean;
+  description: string;
+  milestones: string[];
+}
