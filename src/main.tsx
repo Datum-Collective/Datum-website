@@ -2,12 +2,12 @@ import {StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
-import { HoverEffectsProvider } from './context/HoverEffectsContext.tsx';
+import { MotionProvider } from './context/MotionContext.tsx';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <HoverEffectsProvider>
+    <MotionProvider>
       <App />
-    </HoverEffectsProvider>
+    </MotionProvider>
   </StrictMode>,
 );
