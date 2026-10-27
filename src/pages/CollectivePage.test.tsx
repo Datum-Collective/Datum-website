@@ -28,7 +28,7 @@ test('renders 8 member cards with no commit counts or badges', () => {
   renderPage();
   const members = document.getElementById('members')!;
   expect(within(members).getAllByRole('link')).toHaveLength(8);
-  expect(members.textContent).not.toMatch(/bcommitsb|bownerb|bactiveb/i);
+  expect(members.textContent).not.toMatch(/\bcommits\b|\bowner\b|\bactive\b/i);
 });
 
 test('only the current epoch is expanded at first', () => {
