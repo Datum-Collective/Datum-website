@@ -30,3 +30,9 @@ test('only weights 400 and 500', () => {
     expect(['400', '500']).toContain(weight);
   }
 });
+
+test('cursor blink ends visible, so motion-off leaves the cursor shown', () => {
+  const base = readFileSync(resolve(__dirname, 'base.css'), 'utf8');
+  expect(base).toMatch(/@keyframes datum-blink\s*\{[^}]*0%,\s*100%\s*\{\s*opacity:\s*1/);
+  expect(base).toMatch(/\.cursor-blink\s*\{[^}]*animation:\s*datum-blink/);
+});

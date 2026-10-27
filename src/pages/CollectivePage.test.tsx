@@ -82,3 +82,9 @@ test('contributing restores the original note and pull request link', () => {
     'https://github.com/Datum-Collective/RIFT-coding-agent/pulls',
   );
 });
+
+test('the intro carries an ASCII field and a blinking cursor', () => {
+  const { container } = renderPage();
+  expect(container.querySelector('[data-intro] canvas[aria-hidden="true"]')).not.toBeNull();
+  expect(container.querySelector('[data-intro] .cursor-blink')).not.toBeNull();
+});

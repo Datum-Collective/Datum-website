@@ -84,3 +84,10 @@ test('Icon without label is aria-hidden; with label it is an image', () => {
   rerender(<Icon icon={Star} label="Stars" />);
   expect(screen.getByRole('img', { name: 'Stars' })).toBeInTheDocument();
 });
+
+test('Label with cursor appends a decorative blinking cursor', () => {
+  const { container } = render(<Label cursor>Engineering collective</Label>);
+  const caret = container.querySelector('.cursor-blink');
+  expect(caret).toHaveAttribute('aria-hidden', 'true');
+  expect(screen.getByText('Engineering collective')).toBeInTheDocument();
+});

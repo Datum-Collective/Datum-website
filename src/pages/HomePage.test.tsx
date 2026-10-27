@@ -76,3 +76,8 @@ test('RIFT row shows the live version tag when releases load', async () => {
   const projects = screen.getByRole('region', { name: 'What we build' });
   expect(await within(projects).findByText('v0.4.0')).toBeInTheDocument();
 });
+
+test('the mission band carries an ASCII field in its empty side', () => {
+  const { container } = renderHome();
+  expect(container.querySelector('[data-mission] canvas[aria-hidden="true"]')).not.toBeNull();
+});

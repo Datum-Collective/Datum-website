@@ -23,7 +23,7 @@ export const HomePage: React.FC = () => {
     <div data-hero className="relative flex min-h-[70vh] items-end overflow-hidden border-b border-border bg-bg">
       <AsciiField fade="hero" />
       <Container className="relative py-16 md:py-24">
-        <Label accent as="p" className="mb-6">
+        <Label accent cursor as="p" className="mb-6">
           // Engineering collective
         </Label>
         <h1 className="type-display max-w-[18ch] text-text-primary">Tools for a more capable tomorrow.</h1>
@@ -43,8 +43,9 @@ export const HomePage: React.FC = () => {
       <ReleaseList limit={3} />
     </Section>
 
-    <div className="border-y border-border">
-      <Container className="py-16 md:py-24">
+    <div data-mission className="relative overflow-hidden border-y border-border bg-bg">
+      <AsciiField fade="hero" />
+      <Container className="relative py-16 md:py-24">
         <p className="type-h2 measure text-text-primary">
           Software should prove its work. We build the tools that make it.
         </p>

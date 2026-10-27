@@ -4,6 +4,7 @@ import { Container } from '../components/layout/Container';
 import { Section } from '../components/layout/Section';
 import { SectionHeader } from '../components/layout/SectionHeader';
 import { Label } from '../components/ui/Label';
+import { AsciiField } from '../components/ascii/AsciiField';
 import { Button } from '../components/ui/Button';
 import { MemberCard } from '../components/ui/MemberCard';
 import { Disclosure } from '../components/ui/Disclosure';
@@ -36,9 +37,10 @@ const PRINCIPLES = [
 
 export const CollectivePage: React.FC = () => (
   <PageShell current="/collective">
-    <div className="border-b border-border">
-      <Container className="py-16 md:py-24">
-        <Label accent as="p" className="mb-6">
+    <div data-intro className="relative overflow-hidden border-b border-border bg-bg">
+      <AsciiField fade="hero" />
+      <Container className="relative py-16 md:py-24">
+        <Label accent cursor as="p" className="mb-6">
           // Engineering collective and systems lab
         </Label>
         <h1 className="type-display text-text-primary">Collective</h1>

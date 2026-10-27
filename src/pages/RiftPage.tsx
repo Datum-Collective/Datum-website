@@ -89,7 +89,7 @@ export const RiftPage: React.FC = () => {
           </div>
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <Label accent as="p" className="mb-6">
+              <Label accent cursor as="p" className="mb-6">
                 /0.1 Project
               </Label>
               <h1 className="type-display text-text-primary">RIFT</h1>
