@@ -20,7 +20,7 @@ export const HomePage: React.FC = () => {
   const indexed = projects.map((p) => (p.href === '/rift' && version ? { ...p, tags: [...p.tags, version] } : p));
   return (
   <PageShell>
-    <div data-hero className="relative flex min-h-[70vh] items-end overflow-hidden border-b border-border">
+    <div data-hero className="relative flex min-h-[70vh] items-end overflow-hidden border-b border-border bg-bg">
       <AsciiField fade="hero" />
       <Container className="relative py-16 md:py-24">
         <Label accent as="p" className="mb-6">

@@ -69,3 +69,16 @@ test('NextStep renders exactly one primary action', () => {
   expect(screen.getByRole('link', { name: 'Explore RIFT' })).toHaveAttribute('href', '/rift');
   expect(screen.getByRole('link', { name: 'GitHub (opens in new tab)' })).toHaveAttribute('target', '_blank');
 });
+
+test('PageShell puts the cursor ASCII field behind the page content', () => {
+  const { container } = render(
+    <MotionProvider>
+      <PageShell>
+        <p>Body</p>
+      </PageShell>
+    </MotionProvider>,
+  );
+  expect(container.querySelector('canvas.fixed[aria-hidden="true"]')).not.toBeNull();
+  expect(screen.getByRole('main')).toHaveClass('relative', 'z-10');
+  expect(screen.getByRole('contentinfo').parentElement).toHaveClass('relative', 'z-10');
+});
