@@ -55,3 +55,17 @@ test('the transcript only uses commands RIFT really has', () => {
   expect(text).toContain('$ rift');
   expect(text).toContain('VERIFICATION');
 });
+
+test('Replay keeps keyboard focus on the button while it replays', () => {
+  const { container } = renderDemo();
+  const io = observers.find((o) => o.elements.size > 0)!;
+  act(() => io.trigger([{ isIntersecting: true, intersectionRatio: 0.6 }]));
+  act(() => vi.advanceTimersByTime(400 * (TRANSCRIPT.length + 1)));
+  const replay = screen.getByRole('button', { name: 'Replay' });
+  replay.focus();
+  act(() => replay.click());
+  expect(screen.getByRole('button', { name: 'Replay' })).toBe(replay);
+  expect(replay).toHaveFocus();
+  expect(replay).toHaveAttribute('aria-disabled', 'true');
+  expect(visibleLines(container)).toBe(0);
+});

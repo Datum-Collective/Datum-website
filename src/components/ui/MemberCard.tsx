@@ -33,7 +33,7 @@ export const MemberCard: React.FC<{ member: Member }> = ({ member }) => {
         />
       )}
       <div className="min-w-0">
-        <h4 id={`${id}-name`} className="type-h4 truncate text-text-primary">{member.name}</h4>
+        <h3 id={`${id}-name`} className="type-h4 truncate text-text-primary">{member.name}</h3>
         <p className="type-small truncate text-text-muted">{`@${member.handle}`}</p>
         <p id={`${id}-meta`} className="type-small text-text-secondary">
           {member.role}

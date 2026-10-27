@@ -5,6 +5,7 @@ import { existsSync, readFileSync } from 'fs';
 import type { IncomingMessage, ServerResponse } from 'http';
 import path from 'path';
 import { defineConfig, type Plugin } from 'vite';
+import { absolutizeSocialUrls } from './src/lib/og';
 
 const PAGES = ['rift', 'collective'];
 
@@ -14,6 +15,17 @@ const rewriteCleanUrls = (req: IncomingMessage, _res: ServerResponse, next: () =
   if (PAGES.includes(pathname.replace(/^\//, ''))) req.url = `${pathname}/${query ? `?${query}` : ''}`;
   next();
 };
+
+/** Absolute og:image/twitter:image URLs and og:url, using Netlify's URL env var at build time. */
+const socialUrls = (): Plugin => ({
+  name: 'datum-social-urls',
+  apply: 'build',
+  transformIndexHtml(html, ctx) {
+    const rel = path.relative(__dirname, ctx.filename).split(path.sep).join('/');
+    const pagePath = rel === 'index.html' ? '/' : `/${rel.replace(/\/?index\.html$/, '').replace(/\.html$/, '')}`;
+    return absolutizeSocialUrls(html, process.env.URL, pagePath);
+  },
+});
 
 /**
  * Local parity with Netlify routing: clean page URLs in dev and preview, and in preview an unknown URL gets
@@ -41,7 +53,7 @@ const siteRouting = (): Plugin => ({
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss(), siteRouting()],
+    plugins: [react(), tailwindcss(), siteRouting(), socialUrls()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

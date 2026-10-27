@@ -12,8 +12,13 @@ import { NextStep } from '../components/ui/NextStep';
 import { projects } from '../content/projects';
 import { members } from '../content/members';
 import { ORG_URL } from '../content/site';
+import { useLatestVersion } from '../lib/releases';
 
-export const HomePage: React.FC = () => (
+export const HomePage: React.FC = () => {
+  const version = useLatestVersion();
+  // RIFT's tags gain the live release version when GitHub answers; nothing is shown otherwise.
+  const indexed = projects.map((p) => (p.href === '/rift' && version ? { ...p, tags: [...p.tags, version] } : p));
+  return (
   <PageShell>
     <div data-hero className="relative flex min-h-[70vh] items-end overflow-hidden border-b border-border">
       <AsciiField fade="hero" />
@@ -48,7 +53,7 @@ export const HomePage: React.FC = () => (
 
     <Section id="projects">
       <SectionHeader id="projects" index="02" label="Projects" title="What we build" />
-      <ProjectIndex projects={projects} />
+      <ProjectIndex projects={indexed} />
     </Section>
 
     <Section id="people">
@@ -61,4 +66,5 @@ export const HomePage: React.FC = () => (
       />
     </Section>
   </PageShell>
-);
+  );
+};

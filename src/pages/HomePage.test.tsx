@@ -69,3 +69,10 @@ test('index.html sets the page title and points at the home entry', () => {
   expect(html).toContain('src="/src/pages/home.tsx"');
   expect(html).not.toContain('fonts.googleapis');
 });
+
+test('RIFT row shows the live version tag when releases load', async () => {
+  vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(new Response(JSON.stringify([{ tag_name: 'v0.4.0', name: 'x', html_url: 'https://github.com/x', published_at: '2026-10-12T09:00:00Z', draft: false, prerelease: false }]), { status: 200 }))));
+  renderHome();
+  const projects = screen.getByRole('region', { name: 'What we build' });
+  expect(await within(projects).findByText('v0.4.0')).toBeInTheDocument();
+});

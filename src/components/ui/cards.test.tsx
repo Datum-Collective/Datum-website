@@ -36,7 +36,7 @@ test('MemberCard: long handle sits in a min-w-0 column with truncate', () => {
   const handle = screen.getByText('@Agralookinforsomwthing');
   expect(handle).toHaveClass('truncate');
   expect(handle.parentElement).toHaveClass('min-w-0');
-  expect(screen.getByRole('heading', { level: 4 })).toHaveClass('truncate');
+  expect(screen.getByRole('heading', { level: 3 })).toHaveClass('truncate');
 });
 
 test('MemberCard: broken avatar falls back to a monogram', () => {

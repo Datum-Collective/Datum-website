@@ -22,10 +22,12 @@ function ExternalRow({ href, children }: { href: string; children: React.ReactNo
 /** Latest RIFT releases from GitHub. Never shows a version it couldn't fetch. */
 export const ReleaseList: React.FC<{ limit: number }> = ({ limit }) => {
   const state = useReleases(limit);
+  // Same reserved height in every state (rows + the "See all" row), so anchors below never shift.
+  const reserve = { minHeight: `${(limit + 1) * 3.5}rem` };
 
   if (state.status === 'loading') {
     return (
-      <div className="border-t border-border-strong">
+      <div style={reserve} className="border-t border-border-strong">
         <span className="sr-only">Loading releases</span>
         {Array.from({ length: limit }, (_, i) => (
           <div key={i} data-skeleton aria-hidden="true" className="h-14 border-b border-border-strong bg-surface-1" />
@@ -36,7 +38,7 @@ export const ReleaseList: React.FC<{ limit: number }> = ({ limit }) => {
 
   if (state.status === 'error' || state.releases.length === 0) {
     return (
-      <ul className="border-t border-border-strong">
+      <ul style={reserve} className="border-t border-border-strong">
         <ExternalRow href={RIFT_RELEASES}>
           <span className="type-body text-text-secondary">Release notes live on GitHub</span>
         </ExternalRow>
@@ -45,7 +47,7 @@ export const ReleaseList: React.FC<{ limit: number }> = ({ limit }) => {
   }
 
   return (
-    <ul className="border-t border-border-strong">
+    <ul style={reserve} className="border-t border-border-strong">
       {state.releases.map((r) => (
         <ExternalRow key={r.tag} href={r.url}>
           <Tag className="shrink-0">{r.tag}</Tag>{' '}

@@ -49,3 +49,10 @@ test('collective/index.html has the right title and entry', () => {
   expect(html).toContain('<title>Collective · Datum Collective</title>');
   expect(html).toContain('src="/src/pages/collective.tsx"');
 });
+
+test('member names are h3 under the Members h2 (no skipped level)', () => {
+  renderPage();
+  const members = document.getElementById('members')!;
+  expect(within(members).getAllByRole('heading', { level: 3 })).toHaveLength(8);
+  expect(within(members).queryAllByRole('heading', { level: 4 })).toHaveLength(0);
+});

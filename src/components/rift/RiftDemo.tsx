@@ -23,16 +23,16 @@ export const RiftDemo: React.FC = () => {
   const ref = useRef<HTMLElement>(null);
   const [shown, setShown] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const started = useRef(false);
+  const [hasPlayed, setHasPlayed] = useState(false);
 
   useEffect(() => {
-    if (!motionEnabled) return;
+    if (!motionEnabled || hasPlayed) return;
     const el = ref.current;
     if (!el) return;
     const observer = new IntersectionObserver(
       (entries) => {
-        if (!started.current && entries.some((e) => e.isIntersecting)) {
-          started.current = true;
+        if (entries.some((e) => e.isIntersecting)) {
+          setHasPlayed(true);
           setShown(0);
           setPlaying(true);
           observer.disconnect();
@@ -42,21 +42,19 @@ export const RiftDemo: React.FC = () => {
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [motionEnabled]);
+  }, [motionEnabled, hasPlayed]);
 
   useEffect(() => {
     if (!playing) return;
-    const timer = window.setInterval(() => {
-      setShown((n) => {
-        if (n + 1 >= TRANSCRIPT.length) setPlaying(false);
-        return Math.min(n + 1, TRANSCRIPT.length);
-      });
-    }, STEP_MS);
+    const timer = window.setInterval(() => setShown((n) => Math.min(n + 1, TRANSCRIPT.length)), STEP_MS);
     return () => window.clearInterval(timer);
   }, [playing]);
 
+  useEffect(() => {
+    if (shown >= TRANSCRIPT.length) setPlaying(false);
+  }, [shown]);
+
   const visible = motionEnabled ? shown : TRANSCRIPT.length;
-  const done = visible >= TRANSCRIPT.length;
 
   return (
     <section ref={ref} aria-label="Example RIFT session">
@@ -74,12 +72,15 @@ export const RiftDemo: React.FC = () => {
           ))}
         </div>
       </TerminalWindow>
-      {motionEnabled && done && started.current && (
+      {/* Stays mounted once shown, so a keyboard user's focus survives a replay; busy while playing. */}
+      {motionEnabled && hasPlayed && (
         <div className="mt-4">
           <Button
             variant="ghost"
             size="sm"
+            aria-disabled={playing}
             onClick={() => {
+              if (playing) return;
               setShown(0);
               setPlaying(true);
             }}
