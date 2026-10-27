@@ -1,5 +1,6 @@
 import React, { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import { ScrambleText } from '../ascii/ScrambleText';
 
 type Variant = 'primary' | 'secondary' | 'ghost';
 type Size = 'md' | 'sm';
@@ -9,6 +10,8 @@ interface BaseProps {
   size?: Size;
   className?: string;
   children: ReactNode;
+  /** Scramble a plain-text label on hover/focus. */
+  scramble?: boolean;
 }
 
 type AsButton = BaseProps & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> & { href?: undefined };
@@ -30,11 +33,13 @@ const SIZES: Record<Size, string> = {
 
 /** One primary per section; secondary is the default. Renders an <a> when given href. */
 export const Button: React.FC<ButtonProps> = (props) => {
-  const { variant = 'secondary', size = 'md', className = '', children } = props;
+  const { variant = 'secondary', size = 'md', className = '', scramble = false } = props;
+  const children =
+    scramble && typeof props.children === 'string' ? <ScrambleText>{props.children}</ScrambleText> : props.children;
   const classes = `inline-flex items-center justify-center gap-2 font-mono font-medium whitespace-nowrap transition-colors duration-(--duration-fast) ease-(--ease-out) ${VARIANTS[variant]} ${SIZES[size]} ${className}`;
 
   if (props.href !== undefined) {
-    const { variant: _v, size: _s, className: _c, children: _ch, external, ...anchor } = props as AsLink;
+    const { variant: _v, size: _s, className: _c, children: _ch, scramble: _sc, external, ...anchor } = props as AsLink;
     return (
       <a
         {...anchor}
@@ -53,7 +58,7 @@ export const Button: React.FC<ButtonProps> = (props) => {
     );
   }
 
-  const { variant: _v, size: _s, className: _c, children: _ch, type = 'button', ...button } = props as AsButton;
+  const { variant: _v, size: _s, className: _c, children: _ch, scramble: _sc, type = 'button', ...button } = props as AsButton;
   return (
     <button {...button} type={type} className={classes}>
       {children}
