@@ -3,7 +3,6 @@ import userEvent from '@testing-library/user-event';
 import { vi } from 'vitest';
 import { setReducedMotion } from '../test/setup';
 import { MotionProvider, useMotion } from './MotionContext';
-import { useHoverEffects } from './HoverEffectsContext';
 
 function Probe() {
   const { motionEnabled, preference, setPreference } = useMotion();
@@ -87,20 +86,4 @@ test('writes data-motion on <html>', async () => {
   expect(document.documentElement.dataset.motion).toBe('on');
   await userEvent.click(screen.getByText('off'));
   expect(document.documentElement.dataset.motion).toBe('off');
-});
-
-test('useHoverEffects().toggleEffects flips motionEnabled', async () => {
-  function Legacy() {
-    const { effectsEnabled, toggleEffects } = useHoverEffects();
-    return <button onClick={toggleEffects}>{effectsEnabled ? 'fx-on' : 'fx-off'}</button>;
-  }
-  render(
-    <MotionProvider>
-      <Legacy />
-      <Probe />
-    </MotionProvider>,
-  );
-  await userEvent.click(screen.getByText('fx-on'));
-  expect(screen.getByText('fx-off')).toBeInTheDocument();
-  expect(state()).toBe('off');
 });

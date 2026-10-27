@@ -39,29 +39,3 @@
   }
 }
 
-/* Legacy rules used by the current page until phase 2 rebuilds it. */
-.halftone-overlay {
-  background-image: radial-gradient(rgba(240, 238, 230, 0.15) 1px, transparent 0);
-  background-size: 4px 4px;
-}
-
-.subtle-grid {
-  background-size: 24px 24px;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-}
-
-::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
-}
-::-webkit-scrollbar-track {
-  background: var(--color-bg);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--color-border);
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-border-strong);
-}

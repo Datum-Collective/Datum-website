@@ -12,10 +12,15 @@ export default defineConfig(() => {
         '@': path.resolve(__dirname, '.'),
       },
     },
+    // Separate HTML pages; unknown URLs are real 404s, not a fallback to the homepage.
+    appType: 'mpa' as const,
     build: {
       rollupOptions: {
         input: {
           main: path.resolve(__dirname, 'index.html'),
+          rift: path.resolve(__dirname, 'rift/index.html'),
+          collective: path.resolve(__dirname, 'collective/index.html'),
+          notFound: path.resolve(__dirname, '404.html'),
           system: path.resolve(__dirname, 'system.html'),
         },
       },
