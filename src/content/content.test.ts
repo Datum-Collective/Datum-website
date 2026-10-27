@@ -9,9 +9,13 @@ test('one project: RIFT at /rift numbered /0.1', () => {
   expect(projects[0]).toMatchObject({ name: 'RIFT', number: '/0.1', href: '/rift' });
 });
 
-test('eight members, all with the unconfirmed role "Member"', () => {
+test('eight members, each with the role and bio from the original site', () => {
   expect(members).toHaveLength(8);
-  for (const m of members) expect(m.role).toBe('Member');
+  for (const m of members) {
+    expect(m.role.length).toBeGreaterThan(3);
+    expect(m.bio.length).toBeGreaterThan(10);
+  }
+  expect(members[0]).toMatchObject({ name: 'Shivamsh', role: 'Core systems and founder' });
 });
 
 test('member URLs match their handles', () => {
@@ -22,7 +26,7 @@ test('member URLs match their handles', () => {
 });
 
 test('members carry no invented fields (bios, commits, badges)', () => {
-  const allowed = ['name', 'handle', 'role', 'avatarUrl', 'profileUrl'];
+  const allowed = ['name', 'handle', 'role', 'bio', 'avatarUrl', 'profileUrl'];
   for (const m of members) expect(Object.keys(m).sort()).toEqual([...allowed].sort());
 });
 
@@ -33,6 +37,17 @@ test('exactly one current epoch, listed first', () => {
 
 test('epochs pin no version numbers', () => {
   expect(JSON.stringify(epochs)).not.toMatch(/v\d+\.\d+/);
+});
+
+test('epochs keep the original wording', () => {
+  expect(epochs[0].title).toBe('Closed-loop verification runtimes');
+  expect(epochs[0].milestones).toContain('Headless browser runtime execution with error log capture');
+  expect(epochs[1].title).toBe('Collective founding and agentic exploration');
+});
+
+test('channels carry their original descriptions', () => {
+  expect(channels[0].description).toBe('Source repositories, issues, RFCs, and collaborative development.');
+  for (const c of channels) expect(c.description.length).toBeGreaterThan(10);
 });
 
 test('four external contact channels', () => {

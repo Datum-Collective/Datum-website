@@ -12,6 +12,7 @@ export interface Member {
   name: string;
   handle: string;
   role: string;
+  bio: string;
   avatarUrl: string;
   profileUrl: string;
 }
@@ -20,6 +21,7 @@ export interface Channel {
   name: string;
   handle: string;
   href: string;
+  description: string;
   icon: LucideIcon;
 }
 

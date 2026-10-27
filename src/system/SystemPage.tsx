@@ -1,5 +1,4 @@
 import React from 'react';
-import { Github, Instagram, Linkedin, Twitter } from 'lucide-react';
 import tokensCss from '../styles/tokens.css?raw';
 import { contrastRatio, readTokens } from '../lib/contrast';
 import { SkipLink } from '../components/layout/SkipLink';
@@ -20,7 +19,9 @@ import { ProjectCard } from '../components/ui/ProjectCard';
 import { MemberCard } from '../components/ui/MemberCard';
 import { ChannelList } from '../components/ui/ChannelList';
 import { AsciiField } from '../components/ascii/AsciiField';
-import type { Channel, Member, Project } from '../types/content';
+import type { Member, Project } from '../types/content';
+import { members as allMembers } from '../content/members';
+import { channels } from '../content/channels';
 
 const tokens = readTokens(tokensCss);
 const colorTokens = Object.entries(tokens)
@@ -52,29 +53,8 @@ const rift: Project = {
   href: 'https://github.com/Datum-Collective/RIFT-coding-agent',
 };
 
-const members: Member[] = [
-  {
-    name: 'Shivamsh',
-    handle: 'shiv207',
-    role: 'Core systems',
-    avatarUrl: 'https://github.com/shiv207.png',
-    profileUrl: 'https://github.com/shiv207',
-  },
-  {
-    name: 'Agralookinforsomwthing',
-    handle: 'Agralookinforsomwthing',
-    role: 'Core engineer',
-    avatarUrl: 'https://github.com/Agralookinforsomwthing.png',
-    profileUrl: 'https://github.com/Agralookinforsomwthing',
-  },
-];
+const members: Member[] = allMembers.filter((m) => ['shiv207', 'Agralookinforsomwthing'].includes(m.handle));
 
-const channels: Channel[] = [
-  { name: 'GitHub', handle: 'Datum-Collective', href: 'https://github.com/Datum-Collective', icon: Github },
-  { name: 'X', handle: '@DatumCollective', href: 'https://x.com/DatumCollective', icon: Twitter },
-  { name: 'LinkedIn', handle: 'Datum Collective', href: 'https://www.linkedin.com/company/datum-collective/', icon: Linkedin },
-  { name: 'Instagram', handle: '@datum.blog', href: 'https://www.instagram.com/datum.blog/', icon: Instagram },
-];
 
 const NAV = [
   { label: 'Color', href: '#color', sectionId: 'color' },

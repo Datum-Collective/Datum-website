@@ -18,6 +18,7 @@ const longMember: Member = {
   name: 'Agralookinforsomwthing',
   handle: 'Agralookinforsomwthing',
   role: 'Core engineer',
+  bio: 'Backend services, validation pipelines, distributed tooling.',
   avatarUrl: 'https://github.com/Agralookinforsomwthing.png',
   profileUrl: 'https://github.com/Agralookinforsomwthing',
 };
@@ -50,8 +51,8 @@ test('ChannelList renders one listitem per channel, each an external link', () =
   render(
     <ChannelList
       channels={[
-        { name: 'GitHub', handle: 'Datum-Collective', href: 'https://github.com/Datum-Collective', icon: Github },
-        { name: 'X', handle: '@DatumCollective', href: 'https://x.com/DatumCollective', icon: Twitter },
+        { name: 'GitHub', handle: 'Datum-Collective', href: 'https://github.com/Datum-Collective', description: 'Source repositories.', icon: Github },
+        { name: 'X', handle: '@DatumCollective', href: 'https://x.com/DatumCollective', description: 'Engineering updates.', icon: Twitter },
       ]}
     />,
   );
@@ -70,4 +71,19 @@ test('cards have no nested interactive elements', () => {
     </>,
   );
   expect(container.querySelector('a a, a button')).toBeNull();
+});
+
+test('MemberCard shows the role and bio', () => {
+  render(<MemberCard member={longMember} />);
+  expect(screen.getByText('Core engineer')).toBeInTheDocument();
+  expect(screen.getByText('Backend services, validation pipelines, distributed tooling.')).toBeInTheDocument();
+});
+
+test('ChannelList rows show each channel description', () => {
+  render(
+    <ChannelList
+      channels={[{ name: 'GitHub', handle: 'Datum-Collective', href: 'https://github.com/Datum-Collective', description: 'Source repositories.', icon: Github }]}
+    />,
+  );
+  expect(screen.getByText('Source repositories.')).toBeInTheDocument();
 });

@@ -1,48 +1,49 @@
 import type { Epoch } from '../types/content';
 
+// Original wording from the first site, in sentence case.
 export const epochs: Epoch[] = [
   {
     id: 'epoch-02',
     tag: 'Epoch 02',
-    title: 'Closed-loop verification',
-    period: 'Now · 2026',
+    title: 'Closed-loop verification runtimes',
+    period: 'Current · 2026',
     current: true,
     description:
-      'Moving coding agents from text completion to running real checks in real runtimes. The focus is on making RIFT stable, driving real browsers, and catching claims the code does not back up.',
+      'Transitioning AI software agents from naive text autocomplete to deterministic runtime execution and self-testing environments. Core focus on RIFT engine stabilization, browser telemetry integration, and zero-hallucination verification loops.',
     milestones: [
-      'RIFT public releases, built on OpenCode',
-      'Headless browser runs that capture console errors',
-      'Checking agent summaries against the git diff',
-      'Test, typecheck and lint results fed straight back to the agent',
+      'RIFT release baseline with OpenCode integration',
+      'Headless browser runtime execution with error log capture',
+      'Automated git diff verification layer against agent summaries',
+      'Direct test runner feedback hooks with AST integrity validation',
     ],
   },
   {
     id: 'epoch-01',
     tag: 'Epoch 01',
-    title: 'Founding',
+    title: 'Collective founding and agentic exploration',
     period: '2025',
     current: false,
     description:
-      'Datum Collective forms as an engineering lab. We studied how AI code generation fails, compared test-driven repair approaches, and prototyped the first RIFT harness.',
+      'Formation of Datum Collective as a developer-first engineering lab. Investigated failure modes in LLM code generation, benchmarked test-driven repair architectures, and prototyped the initial RIFT runtime harness.',
     milestones: [
-      'Engineering charter drafted',
-      'First prototypes of self-correcting coding loops',
-      'Architecture specification for RIFT',
-      'Open-source release on GitHub',
+      'Datum Collective engineering charter drafted',
+      'Initial prototypes of self-healing coding feedback loops',
+      'Architecture specification for RIFT coding agent',
+      'Open-source repository release on GitHub',
     ],
   },
   {
     id: 'epoch-03',
     tag: 'Epoch 03',
-    title: 'Repo-scale refactoring',
-    period: 'Next',
+    title: 'Autonomous repo-level refactoring',
+    period: 'Future horizon',
     current: false,
     description:
-      'Long-running refactors across whole repositories, hooks for formal verification, and several agents agreeing on a change before it lands.',
+      'Long-horizon multi-crate refactoring pipelines, formal proof verification hooks, and multi-agent coordination with strict mechanical consensus.',
     milestones: [
-      'Formal verification hooks and type-level invariants',
-      'Agreement protocols for multi-agent changes in high-stakes codebases',
-      'Repository-wide architecture changes, continuously checked',
+      'Formal verification hooks and type-theoretic invariants',
+      'Multi-agent consensus protocols for high-stakes codebases',
+      'Continuous repo-wide architectural synthesis',
     ],
   },
 ];
