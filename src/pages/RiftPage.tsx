@@ -13,17 +13,37 @@ import { RiftDemo } from '../components/rift/RiftDemo';
 import { useLatestVersion } from '../lib/releases';
 import { INSTALL_UNIX, INSTALL_WINDOWS, OPENCODE_URL, RIFT_REPO } from '../content/site';
 
+// The four outcome cards from the original site, with their ASCII diagrams.
 const STEPS = [
-  ['Plan', 'Reads the code and plans the work.'],
-  ['Edit', 'Makes the change across your files.'],
-  ['Verify', "Runs your project's own tests, typechecker and linter, and shows the real output."],
-  ['Check the claims', "Compares what it says it did with the actual git diff, and flags anything the diff doesn't back up."],
+  {
+    title: 'Builds real changes',
+    body: 'Across your entire codebase with full AST and dependency awareness.',
+    art: '[ === CODE === ]\n     ▼     ▲\n[ === DIFF === ]',
+  },
+  {
+    title: 'Tests and validates',
+    body: 'Executes test binaries and validates output instead of trusting self-predictions.',
+    art: '( ( ( O ) ) )\n  VALIDATE',
+  },
+  {
+    title: 'Fixes issues and improves',
+    body: 'Feeds compiler, lint, and test errors straight back into self-healing correction loops.',
+    art: '[!] ISSUE DETECTED\n  ↳ REPAIR & RETRY',
+  },
+  {
+    title: 'Production-ready output',
+    body: 'Verified changes you can merge and ship to production with high confidence.',
+    art: '[ PRODUCTION BUILD ]\n     STATUS: OK',
+  },
 ];
 
+// The original three capability cards, plus two from the RIFT README.
 const DIFFERENT = [
-  ['It shows, not tells', "Tasks end with real check output, or a plain statement that it couldn't check."],
-  ['Any model', 'Claude, GPT, Gemini, Llama, Mistral, DeepSeek, or local models, with no subscription tied to the tool.'],
-  ['Open and auditable', 'MIT licensed and readable end to end. Sessions can be shared as a link with diffs and results.'],
+  ['[01 // Execution]', 'Runs actual tests', 'Executes project test, typecheck, and lint binaries, displaying raw stdout instead of simulated claims.'],
+  ['[02 // Cross-check]', 'Git diff validation', 'Validates internal summaries directly against git diff, rejecting hallucinated or unsupported claims.'],
+  ['[03 // Browser drive]', 'Live console intercept', 'Drives a headless browser instance to trap runtime console exceptions that screenshots cannot detect.'],
+  ['[04 // Models]', 'Any model', 'Claude, GPT, Gemini, Llama, Mistral, DeepSeek, or local models, with no subscription tied to the tool.'],
+  ['[05 // Open source]', 'Open and auditable', 'MIT licensed and readable end to end. Sessions can be shared as a link with diffs and results.'],
 ];
 
 /** Primary end-of-page action: copies the macOS/Linux install command, with the same feedback as CodeBlock. */
@@ -56,38 +76,81 @@ export const RiftPage: React.FC = () => {
     <PageShell current="/rift">
       <div data-intro className="border-b border-border">
         <Container className="py-16 md:py-24">
-          <Label accent as="p" className="mb-6">
-            /0.1 Project
-          </Label>
-          <h1 className="type-display text-text-primary">RIFT</h1>
-          <p className="type-lead measure mt-6 text-text-secondary">
-            An open-source AI coding agent for your terminal that runs your tests instead of telling you they passed.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-2">
-            <Tag>MIT</Tag>
-            <Tag>macOS · Linux · Windows</Tag>
-            <Tag>Built on OpenCode</Tag>
-            {version && <Tag>{version}</Tag>}
+          {/* The original poster strip. */}
+          <div className="type-label mb-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-border pb-4 text-text-muted">
+            <span>
+              <span className="text-text-primary">Datum Collective</span> // Tools for a more capable tomorrow
+            </span>
+            <span className="flex gap-3">
+              <span aria-hidden="true">+</span>
+              <span>Open source by engineers, for engineers</span>
+              <span aria-hidden="true">+</span>
+            </span>
           </div>
-          <div className="mt-10 flex flex-wrap gap-4">
-            <Button variant="primary" href="#install" scramble>
-              Install
-            </Button>
-            <Button href={RIFT_REPO} external>
-              View on GitHub
-            </Button>
+          <div className="grid items-center gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <Label accent as="p" className="mb-6">
+                /0.1 Project
+              </Label>
+              <h1 className="type-display text-text-primary">RIFT</h1>
+              <p className="type-h3 mt-4 text-text-primary">
+                A coding agent that verifies its work. <span className="text-accent">&gt;_</span>
+              </p>
+              <p className="type-lead measure mt-4 text-text-secondary">
+                An open-source AI coding agent for your terminal that runs your tests instead of telling you they passed.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-2">
+                <Tag>MIT</Tag>
+                <Tag>macOS · Linux · Windows</Tag>
+                <Tag>Built on OpenCode</Tag>
+                {version && <Tag>{version}</Tag>}
+              </div>
+              <div className="mt-10 flex flex-wrap gap-4">
+                <Button variant="primary" href="#install" scramble>
+                  Install
+                </Button>
+                <Button href={RIFT_REPO} external>
+                  View on GitHub
+                </Button>
+              </div>
+            </div>
+            {/* The original pixel banner, in its asset frame. */}
+            <figure className="border border-border-strong bg-surface-1 p-3 lg:col-span-6">
+              <figcaption className="type-label mb-3 flex justify-between gap-4 text-text-muted">
+                <span>RIFT_CORE_BANNER :: ASSET_V1</span>
+                <span className="hidden sm:inline">PROJECT ID: 01-RIFT</span>
+              </figcaption>
+              <img
+                src="/rift-banner.svg"
+                alt="RIFT pixel banner"
+                width={576}
+                height={192}
+                className="h-auto w-full border border-border"
+              />
+            </figure>
           </div>
         </Container>
       </div>
 
       <Section id="how-it-works">
         <SectionHeader id="how-it-works" index="01" label="How it works" title="Describe the change. RIFT proves it." />
-        <ol className="mb-12 grid border-t border-border-strong md:grid-cols-4">
-          {STEPS.map(([title, body], i) => (
-            <li key={title} className="border-b border-border-strong py-6 md:border-b-0 md:border-r md:px-6 md:first:pl-0 md:last:border-r-0">
-              <p className="type-label text-accent">{`0${i + 1}`}</p>
-              <h3 className="type-h4 mt-2 text-text-primary">{title}</h3>
+        <ol className="mb-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {STEPS.map(({ title, body, art }, i) => (
+            <li key={title} className="flex flex-col border border-border-strong bg-surface-1 p-4">
+              <div className="flex items-center justify-between">
+                <span className="type-label text-text-primary">{`0${i + 1}`}</span>
+                <span aria-hidden="true" className="type-label text-text-muted">
+                  +
+                </span>
+              </div>
+              <pre aria-hidden="true" className="type-small my-4 flex h-20 items-center justify-center border border-border bg-bg text-text-muted">
+                {art}
+              </pre>
+              <h3 className="type-h4 text-text-primary">{title}</h3>
               <p className="type-small mt-2 text-text-secondary">{body}</p>
+              <span aria-hidden="true" className="type-small mt-4 text-text-muted">
+                &gt;_
+              </span>
             </li>
           ))}
         </ol>
@@ -96,14 +159,15 @@ export const RiftPage: React.FC = () => {
 
       <Section id="different">
         <SectionHeader id="different" index="02" label="Why RIFT" title="Built to be checked" />
-        <div className="grid border-t border-border-strong md:grid-cols-3">
-          {DIFFERENT.map(([title, body]) => (
-            <div key={title} className="border-b border-border-strong py-6 md:border-b-0 md:border-r md:px-6 md:first:pl-0 md:last:border-r-0">
-              <h3 className="type-h4 text-text-primary">{title}</h3>
-              <p className="type-body mt-2 text-text-secondary">{body}</p>
-            </div>
+        <ul className="border-t border-border-strong">
+          {DIFFERENT.map(([tag, title, body]) => (
+            <li key={title} className="grid gap-2 border-b border-border-strong py-6 md:grid-cols-12 md:gap-6">
+              <p className="type-label text-accent md:col-span-3">{tag}</p>
+              <h3 className="type-h4 text-text-primary md:col-span-3">{title}</h3>
+              <p className="type-body text-text-secondary md:col-span-6">{body}</p>
+            </li>
           ))}
-        </div>
+        </ul>
       </Section>
 
       <Section id="install">
@@ -114,7 +178,8 @@ export const RiftPage: React.FC = () => {
           <CodeBlock label="Then, in your project" code="cd your-project && rift" />
         </div>
         <p className="type-small measure mt-6 text-text-muted">
-          Downloads one self-contained binary. Update with <code className="type-code text-text-secondary">rift upgrade</code>,
+          Requires curl and bash on macOS, Linux, WSL and Git Bash, or PowerShell on Windows. Downloads one
+          self-contained binary. Update with <code className="type-code text-text-secondary">rift upgrade</code>,
           remove with <code className="type-code text-text-secondary">rift uninstall</code>.
         </p>
       </Section>

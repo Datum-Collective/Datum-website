@@ -73,3 +73,35 @@ test('rift/index.html has the right title and entry', () => {
   expect(html).toContain('<title>RIFT · Datum Collective</title>');
   expect(html).toContain('src="/src/pages/rift.tsx"');
 });
+
+test('restores the poster strip, tagline and pixel banner', () => {
+  offline();
+  renderRift();
+  expect(screen.getByText('Open source by engineers, for engineers')).toBeInTheDocument();
+  expect(screen.getByText(/A coding agent that verifies its work\./)).toBeInTheDocument();
+  expect(screen.getByRole('img', { name: 'RIFT pixel banner' })).toHaveAttribute('src', '/rift-banner.svg');
+});
+
+test('how it works shows the four original outcome steps, each with ASCII art', () => {
+  offline();
+  renderRift();
+  const section = document.getElementById('how-it-works')!;
+  for (const title of ['Builds real changes', 'Tests and validates', 'Fixes issues and improves', 'Production-ready output'])
+    expect(within(section).getByRole('heading', { name: title })).toBeInTheDocument();
+  expect(section.querySelectorAll('pre[aria-hidden="true"]')).toHaveLength(4);
+});
+
+test('why RIFT lists all five features including the browser console intercept', () => {
+  offline();
+  renderRift();
+  const section = document.getElementById('different')!;
+  for (const title of ['Runs actual tests', 'Git diff validation', 'Live console intercept', 'Any model', 'Open and auditable'])
+    expect(within(section).getByRole('heading', { name: title })).toBeInTheDocument();
+  expect(within(section).getByText('[03 // Browser drive]')).toBeInTheDocument();
+});
+
+test('install notes the requirements per platform', () => {
+  offline();
+  renderRift();
+  expect(within(document.getElementById('install')!).getByText(/Requires curl and bash/)).toBeInTheDocument();
+});
