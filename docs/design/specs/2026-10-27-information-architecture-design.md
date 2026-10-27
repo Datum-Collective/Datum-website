@@ -336,3 +336,17 @@ Phase 2 is complete when:
 - **Members:** each member confirms their display name and role.
 - **Copy sign-off:** Shivamsh approves the mission line and the hero lead.
 - **Licence:** a `LICENSE` file is added to the RIFT repo and the website repo. The site states MIT.
+
+## Revision 1 (2026-10-28): restoring the original charm and content
+
+Direction from the lead designer: keep the cleaner structure, but bring back the original site's character and every piece of real content. These decisions supersede the matching parts above.
+
+- **Cursor-reactive ASCII field** returns as a fixed layer behind every page (`AsciiCursorField`): a faint wave that scrolls with the page, brightening into dense glyphs within ~130px of the cursor. Mouse and trackpad only; one still frame when motion is off; paused in hidden tabs. Base alpha is low enough that text contrast is unaffected.
+- **ASCII fills** in large empty areas: Home hero and mission band, Collective intro (right side on desktop, top band on phones); a block-letter ASCII "404".
+- **Charm details:** blinking `_` cursor on intro labels (stays visible with motion off); hover scramble on section titles.
+- **RIFT page:** the original poster strip, the pixel banner in its `RIFT_CORE_BANNER :: ASSET_V1` frame, the tagline "A coding agent that verifies its work. >_", the four original outcome cards with their ASCII diagrams, and the `[01 // Execution]`-style capability list including browser console intercept and git diff validation. Install small print states per-platform requirements.
+- **Collective page:** the original description, the Purpose / Philosophy / Structure cards with their footer tags, and the original "Contributing to Datum projects" note with "Open a pull request". This replaces "How we work", which repeated Structure.
+- **Members:** roles and bios restored from the original site (written by the team). Supersedes "roles show Member until confirmed".
+- **Epochs:** original wording restored in sentence case; only the pinned version number was removed from one milestone.
+- **Contact:** each channel shows its original description.
+- **Still excluded** because they were not true: invented statuses ("All operational", "Active", "Online"), made-up commit and star counts, and the fictional `rift plan` / `rift.toml` commands.
