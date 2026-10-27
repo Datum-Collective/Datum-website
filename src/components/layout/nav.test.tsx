@@ -8,9 +8,9 @@ import { MotionToggle } from './MotionToggle';
 import { Footer } from './Footer';
 
 const items = [
-  { id: 'about', label: 'About' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'contact', label: 'Contact' },
+  { label: 'About', href: '#about', sectionId: 'about' },
+  { label: 'Projects', href: '#projects', sectionId: 'projects' },
+  { label: 'Contact', href: '#contact', sectionId: 'contact' },
 ];
 
 const renderNav = () =>
@@ -18,10 +18,17 @@ const renderNav = () =>
     <MotionProvider>
       <Nav items={items} />
       {items.map((i) => (
-        <section key={i.id} id={i.id} />
+        <section key={i.sectionId} id={i.sectionId} />
       ))}
     </MotionProvider>,
   );
+
+const siteItems = [
+  { label: 'Projects', href: '/#projects', sectionId: 'projects' },
+  { label: 'RIFT', href: '/rift' },
+  { label: 'Collective', href: '/collective' },
+  { label: 'Contact', href: '#contact', sectionId: 'contact' },
+];
 
 const menuButton = () => screen.getByRole('button', { name: 'Menu' });
 const mobileMenu = () => document.getElementById('mobile-menu')!;
@@ -96,15 +103,15 @@ test('SkipLink points at #main', () => {
   expect(screen.getByRole('link', { name: 'Skip to content' })).toHaveAttribute('href', '#main');
 });
 
-test('Footer carries licence, org link and the motion switch', () => {
+test('Footer carries the licence line, the org link and the motion switch', () => {
   render(
     <MotionProvider>
       <Footer />
     </MotionProvider>,
   );
   const footer = screen.getByRole('contentinfo');
-  expect(within(footer).getByText('MIT license')).toBeInTheDocument();
-  expect(within(footer).getByRole('link', { name: /GitHub/ })).toHaveAttribute(
+  expect(within(footer).getByText(/Open source, MIT licensed./)).toBeInTheDocument();
+  expect(within(footer).getByRole('link', { name: 'Code on GitHub (opens in new tab)' })).toHaveAttribute(
     'href',
     'https://github.com/Datum-Collective',
   );
@@ -115,4 +122,65 @@ test('desktop nav links keep a 44px hit area below 1024px', () => {
   renderNav();
   const desktop = screen.getByRole('navigation', { name: 'Primary' });
   for (const link of within(desktop).getAllByRole('link')) expect(link).toHaveClass('min-h-11', 'lg:min-h-8');
+});
+
+test('the current page item has aria-current="page" and no other item does', () => {
+  render(
+    <MotionProvider>
+      <Nav items={siteItems} current="/rift" />
+    </MotionProvider>,
+  );
+  const desktop = screen.getByRole('navigation', { name: 'Primary' });
+  expect(within(desktop).getByRole('link', { name: 'RIFT' })).toHaveAttribute('aria-current', 'page');
+  for (const name of ['Projects', 'Collective', 'Contact'])
+    expect(within(desktop).getByRole('link', { name })).not.toHaveAttribute('aria-current');
+});
+
+test('page links keep their href; only section items are observed', () => {
+  render(
+    <MotionProvider>
+      <Nav items={siteItems} />
+      <section id="projects" />
+    </MotionProvider>,
+  );
+  const desktop = screen.getByRole('navigation', { name: 'Primary' });
+  expect(within(desktop).getByRole('link', { name: 'Collective' })).toHaveAttribute('href', '/collective');
+  const observed = observers.flatMap((o) => [...o.elements].map((e) => e.id));
+  expect(observed).toEqual(['projects']);
+});
+
+test('GitHub button is external, in the desktop bar and the mobile menu', () => {
+  render(
+    <MotionProvider>
+      <Nav items={siteItems} githubHref="https://github.com/Datum-Collective" />
+    </MotionProvider>,
+  );
+  const links = screen.getAllByRole('link', { name: 'GitHub (opens in new tab)', hidden: true });
+  expect(links).toHaveLength(2);
+  for (const l of links) expect(l).toHaveAttribute('target', '_blank');
+  expect(within(mobileMenu()).getByRole('link', { name: 'GitHub (opens in new tab)', hidden: true })).toBeInTheDocument();
+});
+
+test('footer has a Contact region with four external channel links', () => {
+  render(
+    <MotionProvider>
+      <Footer />
+    </MotionProvider>,
+  );
+  const contact = screen.getByRole('region', { name: 'Contact' });
+  expect(contact).toHaveAttribute('id', 'contact');
+  const links = within(contact).getAllByRole('link');
+  expect(links).toHaveLength(4);
+  for (const l of links) expect(l).toHaveAttribute('target', '_blank');
+});
+
+test('footer site links are internal', () => {
+  render(
+    <MotionProvider>
+      <Footer />
+    </MotionProvider>,
+  );
+  const site = screen.getByRole('navigation', { name: 'Site' });
+  expect(within(site).getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual(['/', '/rift', '/collective']);
+  for (const l of within(site).getAllByRole('link')) expect(l).not.toHaveAttribute('target');
 });

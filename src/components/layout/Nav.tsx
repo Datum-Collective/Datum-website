@@ -3,18 +3,24 @@ import { Menu, X } from 'lucide-react';
 import { Container } from './Container';
 import { DatumLogo } from '../DatumLogo';
 import { ScrambleText } from '../ascii/ScrambleText';
+import { Button } from '../ui/Button';
 
 export interface NavItem {
-  id: string;
   label: string;
+  href: string;
+  /** Element id on the current page to track while it's in view (e.g. "projects"). Omit for links to other pages. */
+  sectionId?: string;
 }
 
 interface NavProps {
   items: NavItem[];
+  /** href of the page being viewed; that item gets aria-current="page". */
+  current?: string;
   brandHref?: string;
+  githubHref?: string;
 }
 
-/** Tracks which section is in the reading band of the viewport. */
+/** Tracks which of the given sections is in the reading band of the viewport. Ids missing from the page are skipped. */
 function useCurrentSection(ids: string[]) {
   const [current, setCurrent] = useState<string | null>(null);
   useEffect(() => {
@@ -35,15 +41,18 @@ function useCurrentSection(ids: string[]) {
 }
 
 const linkClass = (active: boolean) =>
-  `inline-flex items-center transition-colors duration-(--duration-fast) ${
-    active ? 'text-text-primary shadow-[inset_0_-1px_0_var(--color-accent)]' : 'text-text-secondary hover:text-text-primary'
+  `inline-flex items-center border-b transition-colors duration-(--duration-fast) ${
+    active ? 'border-accent text-text-primary' : 'border-transparent text-text-secondary hover:text-text-primary'
   }`;
 
-export const Nav: React.FC<NavProps> = ({ items, brandHref = '/' }) => {
+export const Nav: React.FC<NavProps> = ({ items, current, brandHref = '/', githubHref }) => {
   const [open, setOpen] = useState(false);
-  const current = useCurrentSection(items.map((i) => i.id));
+  const inView = useCurrentSection(items.flatMap((i) => (i.sectionId ? [i.sectionId] : [])));
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+
+  const ariaCurrent = (item: NavItem): 'page' | 'true' | undefined =>
+    item.href === current ? 'page' : item.sectionId && item.sectionId === inView ? 'true' : undefined;
 
   const close = (returnFocus: boolean) => {
     setOpen(false);
@@ -81,21 +90,28 @@ export const Nav: React.FC<NavProps> = ({ items, brandHref = '/' }) => {
             <span className="type-label text-text-primary">Datum Collective</span>
           </a>
 
-          <nav aria-label="Primary" className="hidden md:block">
-            <ul className="flex items-center gap-6 type-small">
-              {items.map((item) => (
-                <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
-                    aria-current={current === item.id ? 'true' : undefined}
-                    className={`min-h-11 lg:min-h-8 ${linkClass(current === item.id)}`}
-                  >
-                    <ScrambleText>{item.label}</ScrambleText>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <div className="hidden items-center gap-6 md:flex">
+            <nav aria-label="Primary">
+              <ul className="flex items-center gap-6 type-small">
+                {items.map((item) => (
+                  <li key={item.href}>
+                    <a
+                      href={item.href}
+                      aria-current={ariaCurrent(item)}
+                      className={`min-h-11 lg:min-h-8 ${linkClass(!!ariaCurrent(item))}`}
+                    >
+                      <ScrambleText>{item.label}</ScrambleText>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            {githubHref && (
+              <Button href={githubHref} external size="sm">
+                GitHub
+              </Button>
+            )}
+          </div>
 
           <button
             ref={buttonRef}
@@ -119,17 +135,24 @@ export const Nav: React.FC<NavProps> = ({ items, brandHref = '/' }) => {
           <nav aria-label="Primary mobile">
             <ul className="mx-auto max-w-[1200px] px-4 sm:px-6 py-2">
               {items.map((item) => (
-                <li key={item.id} className="border-b border-border last:border-b-0">
+                <li key={item.href} className="border-b border-border">
                   <a
-                    href={`#${item.id}`}
-                    aria-current={current === item.id ? 'true' : undefined}
+                    href={item.href}
+                    aria-current={ariaCurrent(item)}
                     onClick={() => close(false)}
-                    className={`min-h-12 w-full type-body ${linkClass(current === item.id)}`}
+                    className={`min-h-12 w-full type-body ${linkClass(!!ariaCurrent(item))}`}
                   >
                     {item.label}
                   </a>
                 </li>
               ))}
+              {githubHref && (
+                <li className="py-3">
+                  <Button href={githubHref} external size="sm" className="w-full">
+                    GitHub
+                  </Button>
+                </li>
+              )}
             </ul>
           </nav>
         </div>

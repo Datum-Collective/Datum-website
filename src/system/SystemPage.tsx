@@ -77,10 +77,10 @@ const channels: Channel[] = [
 ];
 
 const NAV = [
-  { id: 'color', label: 'Color' },
-  { id: 'type', label: 'Type' },
-  { id: 'buttons', label: 'Components' },
-  { id: 'ascii', label: 'ASCII' },
+  { label: 'Color', href: '#color', sectionId: 'color' },
+  { label: 'Type', href: '#type', sectionId: 'type' },
+  { label: 'Components', href: '#buttons', sectionId: 'buttons' },
+  { label: 'ASCII', href: '#ascii', sectionId: 'ascii' },
 ];
 
 const SECTIONS: { id: string; label: string; title: string }[] = [
