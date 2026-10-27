@@ -1,0 +1,51 @@
+import { render, screen, within } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { MotionProvider } from '../context/MotionContext';
+import { CollectivePage } from './CollectivePage';
+
+const renderPage = () =>
+  render(
+    <MotionProvider>
+      <CollectivePage />
+    </MotionProvider>,
+  );
+
+test('nav marks Collective as the current page and the h1 matches', () => {
+  renderPage();
+  const desktop = screen.getByRole('navigation', { name: 'Primary' });
+  expect(within(desktop).getByRole('link', { name: 'Collective' })).toHaveAttribute('aria-current', 'page');
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Collective');
+});
+
+test('sections exist in order with shareable ids', () => {
+  renderPage();
+  const ids = [...document.querySelectorAll('main section[id]')].map((s) => s.id);
+  expect(ids).toEqual(['principles', 'how-we-work', 'members', 'epochs']);
+});
+
+test('renders 8 member cards with no commit counts or badges', () => {
+  renderPage();
+  const members = document.getElementById('members')!;
+  expect(within(members).getAllByRole('link')).toHaveLength(8);
+  expect(members.textContent).not.toMatch(/commits|owner|active/i);
+});
+
+test('only the current epoch is expanded at first', () => {
+  renderPage();
+  const epochs = document.getElementById('epochs')!;
+  const toggles = within(epochs).getAllByRole('button');
+  expect(toggles.map((b) => b.getAttribute('aria-expanded'))).toEqual(['true', 'false', 'false']);
+});
+
+test('ends with contribute (external) and see what we build (/#projects)', () => {
+  renderPage();
+  expect(screen.getAllByRole('link', { name: 'Contribute on GitHub (opens in new tab)' }).length).toBeGreaterThan(0);
+  expect(screen.getByRole('link', { name: 'See what we build' })).toHaveAttribute('href', '/#projects');
+});
+
+test('collective/index.html has the right title and entry', () => {
+  const html = readFileSync(resolve(__dirname, '../../collective/index.html'), 'utf8');
+  expect(html).toContain('<title>Collective · Datum Collective</title>');
+  expect(html).toContain('src="/src/pages/collective.tsx"');
+});
