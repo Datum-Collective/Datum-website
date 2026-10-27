@@ -88,7 +88,7 @@ export const Nav: React.FC<NavProps> = ({ items, brandHref = '/' }) => {
                   <a
                     href={`#${item.id}`}
                     aria-current={current === item.id ? 'true' : undefined}
-                    className={`min-h-8 ${linkClass(current === item.id)}`}
+                    className={`min-h-11 lg:min-h-8 ${linkClass(current === item.id)}`}
                   >
                     <ScrambleText>{item.label}</ScrambleText>
                   </a>

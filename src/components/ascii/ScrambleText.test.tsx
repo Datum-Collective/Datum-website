@@ -69,3 +69,9 @@ test('Button scramble keeps accessible name "Install RIFT"', () => {
   const button = screen.getByRole('button', { name: TEXT });
   expect(button.querySelector('[aria-hidden="true"]')).not.toBeNull();
 });
+
+test('real text is carried by visually hidden text, not aria-label on a generic span', () => {
+  const { container } = renderInButton();
+  expect(container.querySelector('span[aria-label]')).toBeNull();
+  expect(container.querySelector('.sr-only')).toHaveTextContent(TEXT);
+});

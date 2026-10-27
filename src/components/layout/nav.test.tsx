@@ -110,3 +110,9 @@ test('Footer carries licence, org link and the motion switch', () => {
   );
   expect(within(footer).getByRole('switch')).toBeInTheDocument();
 });
+
+test('desktop nav links keep a 44px hit area below 1024px', () => {
+  renderNav();
+  const desktop = screen.getByRole('navigation', { name: 'Primary' });
+  for (const link of within(desktop).getAllByRole('link')) expect(link).toHaveClass('min-h-11', 'lg:min-h-8');
+});

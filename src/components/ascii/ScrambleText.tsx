@@ -11,7 +11,7 @@ interface ScrambleTextProps {
 
 /**
  * Briefly scrambles its text when the nearest link/button (or itself) is hovered or focused.
- * Screen readers always get the real text via aria-label; the glyphs are aria-hidden.
+ * Screen readers always get the real text from a visually hidden copy; the glyphs are aria-hidden.
  */
 export const ScrambleText: React.FC<ScrambleTextProps> = ({ children: text, className = '' }) => {
   const { motionEnabled } = useMotion();
@@ -62,7 +62,8 @@ export const ScrambleText: React.FC<ScrambleTextProps> = ({ children: text, clas
   }, [text, motionEnabled]);
 
   return (
-    <span ref={rootRef} aria-label={text} className={className}>
+    <span ref={rootRef} className={className}>
+      <span className="sr-only">{text}</span>
       <span aria-hidden="true">{display}</span>
     </span>
   );

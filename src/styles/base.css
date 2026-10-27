@@ -2,6 +2,8 @@
   html {
     color-scheme: dark;
     background-color: var(--color-bg);
+    /* Keeps anchor targets and keyboard focus clear of the 56px sticky header. */
+    scroll-padding-top: 4rem;
   }
 
   body {
