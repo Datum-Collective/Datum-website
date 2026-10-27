@@ -1,12 +1,47 @@
 /// <reference types="vitest/config" />
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import { existsSync, readFileSync } from 'fs';
+import type { IncomingMessage, ServerResponse } from 'http';
 import path from 'path';
-import {defineConfig} from 'vite';
+import { defineConfig, type Plugin } from 'vite';
+
+const PAGES = ['rift', 'collective'];
+
+/** Serves /rift and /collective without a trailing slash, matching the Netlify rewrites in netlify.toml. */
+const rewriteCleanUrls = (req: IncomingMessage, _res: ServerResponse, next: () => void) => {
+  const [pathname, query] = (req.url ?? '/').split('?');
+  if (PAGES.includes(pathname.replace(/^\//, ''))) req.url = `${pathname}/${query ? `?${query}` : ''}`;
+  next();
+};
+
+/**
+ * Local parity with Netlify routing: clean page URLs in dev and preview, and in preview an unknown URL gets
+ * dist/404.html with a 404 status (Netlify serves 404.html the same way).
+ */
+const siteRouting = (): Plugin => ({
+  name: 'datum-site-routing',
+  configureServer(server) {
+    server.middlewares.use(rewriteCleanUrls);
+  },
+  configurePreviewServer(server) {
+    const outDir = path.resolve(server.config.root, server.config.build.outDir);
+    server.middlewares.use(rewriteCleanUrls);
+    server.middlewares.use((req, res, next) => {
+      const pathname = decodeURIComponent((req.url ?? '/').split('?')[0]);
+      const file = path.join(outDir, pathname);
+      if (existsSync(file) && !pathname.endsWith('/')) return next();
+      if (pathname.endsWith('/') && existsSync(path.join(file, 'index.html'))) return next();
+      res.statusCode = 404;
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.end(readFileSync(path.join(outDir, '404.html')));
+    });
+  },
+});
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [react(), tailwindcss(), siteRouting()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

@@ -75,3 +75,23 @@ test('canvas is aria-hidden', () => {
   const { container } = renderField();
   expect(container.querySelector('canvas')).toHaveAttribute('aria-hidden', 'true');
 });
+
+test('hero fade keeps the field out from behind text; default fades only the bottom', () => {
+  const { container, rerender } = renderField();
+  expect(container.querySelector('canvas')).not.toHaveClass('ascii-fade-hero');
+  rerender(
+    <MotionProvider>
+      <AsciiField fade="hero" />
+    </MotionProvider>,
+  );
+  const canvas = container.querySelector('canvas')!;
+  expect(canvas).toHaveClass('ascii-fade-hero');
+  expect(canvas.style.maskImage).toBe('');
+});
+
+test('home hero uses the hero fade', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { resolve } = await import('node:path');
+  expect(readFileSync(resolve(__dirname, '../../pages/HomePage.tsx'), 'utf8')).toContain('<AsciiField fade="hero" />');
+  expect(readFileSync(resolve(__dirname, '../../styles/base.css'), 'utf8')).toMatch(/\.ascii-fade-hero\s*\{/);
+});

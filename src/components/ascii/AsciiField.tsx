@@ -12,7 +12,7 @@ const MAX_DPR = 1.5;
  * Fills its positioned parent, fades out at the bottom, pauses off-screen / in background tabs,
  * and draws a single still frame when motion is off.
  */
-export const AsciiField: React.FC<{ className?: string }> = ({ className = '' }) => {
+export const AsciiField: React.FC<{ className?: string; fade?: 'bottom' | 'hero' }> = ({ className = '', fade = 'bottom' }) => {
   const { motionEnabled } = useMotion();
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -115,11 +115,15 @@ export const AsciiField: React.FC<{ className?: string }> = ({ className = '' })
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className={`pointer-events-none absolute inset-0 h-full w-full font-mono ${className}`}
-      style={{
-        maskImage: 'linear-gradient(to bottom, black 60%, transparent)',
-        WebkitMaskImage: 'linear-gradient(to bottom, black 60%, transparent)',
-      }}
+      className={`pointer-events-none absolute inset-0 h-full w-full font-mono ${fade === 'hero' ? 'ascii-fade-hero' : ''} ${className}`}
+      style={
+        fade === 'bottom'
+          ? {
+              maskImage: 'linear-gradient(to bottom, black 60%, transparent)',
+              WebkitMaskImage: 'linear-gradient(to bottom, black 60%, transparent)',
+            }
+          : undefined
+      }
     />
   );
 };

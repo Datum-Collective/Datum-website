@@ -5,3 +5,13 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# Serve the pages at clean URLs without a trailing-slash redirect. Unknown URLs fall through to 404.html.
+[[redirects]]
+  from = "/rift"
+  to = "/rift/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/collective"
+  to = "/collective/index.html"
+  status = 200

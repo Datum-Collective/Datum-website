@@ -39,3 +39,15 @@
   }
 }
 
+
+/* Hero ASCII field: never behind reading text. Phones: top band above the copy. Wider: right side, clear of the text column. */
+.ascii-fade-hero {
+  mask-image: linear-gradient(to bottom, black 0%, transparent 45%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 45%);
+}
+@media (min-width: 768px) {
+  .ascii-fade-hero {
+    mask-image: linear-gradient(to right, transparent 45%, black 85%);
+    -webkit-mask-image: linear-gradient(to right, transparent 45%, black 85%);
+  }
+}

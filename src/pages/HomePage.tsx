@@ -16,7 +16,7 @@ import { ORG_URL } from '../content/site';
 export const HomePage: React.FC = () => (
   <PageShell>
     <div data-hero className="relative flex min-h-[70vh] items-end overflow-hidden border-b border-border">
-      <AsciiField />
+      <AsciiField fade="hero" />
       <Container className="relative py-16 md:py-24">
         <Label accent as="p" className="mb-6">
           // Engineering collective
