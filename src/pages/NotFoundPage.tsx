@@ -11,8 +11,7 @@ const ART = [
   '#######  ##    ##  #######',
   '     ##  ##    ##       ##',
   '     ##   ######        ##',
-].join('
-');
+].join('\n');
 
 const DESTINATIONS = [
   { label: 'Home', href: '/' },
