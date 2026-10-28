@@ -207,3 +207,19 @@ test('footer links rest white and turn gold only on hover', () => {
     expect(l).not.toHaveClass('text-accent', 'text-text-secondary');
   }
 });
+
+test('the motion switch keeps the same footprint for on and off', async () => {
+  render(
+    <MotionProvider>
+      <MotionToggle />
+    </MotionProvider>,
+  );
+  const toggle = screen.getByRole('switch');
+  const slot = () => toggle.querySelector('[data-state-word]') as HTMLElement;
+  expect(slot()).toHaveClass('inline-block', 'w-[3ch]');
+  expect(slot()).toHaveTextContent('on');
+  await userEvent.click(toggle);
+  expect(slot()).toHaveClass('inline-block', 'w-[3ch]');
+  expect(slot()).toHaveTextContent('off');
+  expect(toggle).toHaveTextContent('Motion: off');
+});

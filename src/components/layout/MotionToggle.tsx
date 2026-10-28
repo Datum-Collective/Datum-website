@@ -36,7 +36,11 @@ export const MotionToggle: React.FC<{ compact?: boolean }> = ({ compact = false 
       className="type-small inline-flex min-h-11 lg:min-h-8 items-center gap-2 border border-border-control px-3 text-text-secondary transition-colors duration-(--duration-fast) hover:text-text-primary"
     >
       <span aria-hidden="true" className={`h-2 w-2 ${motionEnabled ? 'bg-accent' : 'border border-text-muted'}`} />
-      {`Motion: ${motionEnabled ? 'on' : 'off'}`}
+      Motion:{' '}
+      {/* Fixed 3-character slot so "on" and "off" take the same width and nothing in the header shifts. */}
+      <span data-state-word className="inline-block w-[3ch] text-left">
+        {motionEnabled ? 'on' : 'off'}
+      </span>
     </button>
   );
 };
