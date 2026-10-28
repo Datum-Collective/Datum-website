@@ -1,8 +1,0 @@
-{
-  "name": "Datum Collective",
-  "description": "Official website for Datum Collective, an engineering collective and creators of RIFT.",
-  "requestFramePermissions": [],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
-}
