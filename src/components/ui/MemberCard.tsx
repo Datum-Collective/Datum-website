@@ -1,19 +1,12 @@
-import React, { useId, useState } from 'react';
-import { Card } from './Card';
+import React, { useState } from 'react';
+import { Card, CardLink } from './Card';
 import type { Member } from '../../types/content';
 
 export const MemberCard: React.FC<{ member: Member }> = ({ member }) => {
   const [avatarFailed, setAvatarFailed] = useState(false);
-  const id = useId();
 
   return (
-    <Card
-      href={member.profileUrl}
-      external
-      labelledBy={`${id}-name ${id}-new-tab`}
-      describedBy={`${id}-role ${id}-bio`}
-      className="flex h-full flex-col gap-4 p-4"
-    >
+    <Card className="flex h-full flex-col gap-4 p-4">
       <div className="flex items-center gap-4">
         {avatarFailed ? (
           <span
@@ -34,23 +27,18 @@ export const MemberCard: React.FC<{ member: Member }> = ({ member }) => {
           />
         )}
         <div className="min-w-0">
-          <h3 id={`${id}-name`} className="type-h4 truncate text-text-primary">
-            {member.name}
+          <h3 className="type-h4 truncate text-text-primary">
+            <CardLink href={member.profileUrl} external>
+              {member.name}
+            </CardLink>
           </h3>
           <p className="type-small truncate text-text-muted">{`@${member.handle}`}</p>
         </div>
       </div>
       <div className="border-t border-border pt-3">
-        <p id={`${id}-role`} className="type-label text-accent">
-          {member.role}
-        </p>
-        <p id={`${id}-bio`} className="type-small mt-2 text-text-secondary">
-          {member.bio}
-        </p>
+        <p className="type-label text-accent">{member.role}</p>
+        <p className="type-small mt-2 text-text-secondary">{member.bio}</p>
       </div>
-      <span id={`${id}-new-tab`} className="sr-only">
-        (opens in new tab)
-      </span>
     </Card>
   );
 };

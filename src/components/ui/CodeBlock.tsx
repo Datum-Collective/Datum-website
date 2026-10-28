@@ -38,7 +38,8 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({ code, prompt = '$', label 
     <div className="border border-border-strong bg-surface-1">
       {label && <p className="type-label text-text-muted border-b border-border px-4 py-2">{label}</p>}
       <div className="flex items-center gap-3 p-2 pl-4">
-        <div className="min-w-0 flex-1 overflow-x-auto py-2">
+        {/* Long commands scroll sideways; focusable and labelled so keyboard users can scroll them too. */}
+        <div role="region" aria-label={label ?? 'Command'} tabIndex={0} className="min-w-0 flex-1 overflow-x-auto py-2">
           <span className="type-code text-text-muted select-none mr-3" aria-hidden="true">
             {prompt}
           </span>

@@ -43,8 +43,10 @@ test('ProjectIndex row is one internal link named by the project', () => {
   const link = screen.getByRole('link', { name: 'RIFT' });
   expect(link).toHaveAttribute('href', '/rift');
   expect(link).not.toHaveAttribute('target');
-  expect(within(link).getByText('/0.1')).toBeInTheDocument();
-  expect(within(link).getByRole('heading', { level: 3, name: 'RIFT' })).toBeInTheDocument();
+  const row = link.closest('li')!;
+  expect(within(row).getAllByRole('link')).toHaveLength(1);
+  expect(within(row).getByText('/0.1')).toBeInTheDocument();
+  expect(screen.getByRole('heading', { level: 3, name: 'RIFT' })).toContainElement(link);
 });
 
 test('ProjectIndex renders one row per project', () => {
@@ -81,4 +83,12 @@ test('PageShell puts the cursor ASCII field behind the page content', () => {
   expect(container.querySelector('canvas.fixed[aria-hidden="true"]')).not.toBeNull();
   expect(screen.getByRole('main')).toHaveClass('relative', 'z-10');
   expect(screen.getByRole('contentinfo').parentElement).toHaveClass('relative', 'z-10');
+});
+
+test('project index rows are named by the visible project name and stretch over the row', () => {
+  render(<ProjectIndex projects={[project('/0.1', 'RIFT')]} />);
+  const link = screen.getByRole('link', { name: 'RIFT' });
+  expect(link).not.toHaveAttribute('aria-labelledby');
+  expect(link.textContent).toBe('RIFT');
+  expect(link).toHaveClass('after:absolute', 'after:inset-0');
 });

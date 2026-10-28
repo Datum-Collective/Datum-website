@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { Github, Twitter } from 'lucide-react';
-import { Card } from './Card';
+import { Card, CardLink } from './Card';
 import { ProjectCard } from './ProjectCard';
 import { MemberCard } from './MemberCard';
 import { ChannelList } from './ChannelList';
@@ -23,13 +23,14 @@ const longMember: Member = {
   profileUrl: 'https://github.com/Agralookinforsomwthing',
 };
 
-test('ProjectCard is a single external link named by its project name', () => {
-  render(<ProjectCard project={rift} />);
+test('ProjectCard is a single external link, in its h3, covering a card that holds the tags', () => {
+  const { container } = render(<ProjectCard project={rift} />);
+  expect(container.querySelectorAll('a')).toHaveLength(1);
   const link = screen.getByRole('link', { name: /^RIFT/ });
   expect(link).toHaveAttribute('href', rift.href);
   expect(link).toHaveAttribute('target', '_blank');
-  expect(within(link).getByRole('heading', { level: 3, name: 'RIFT' })).toBeInTheDocument();
-  expect(within(link).getByText('MIT')).toBeInTheDocument();
+  expect(screen.getByRole('heading', { level: 3, name: /^RIFT/ })).toContainElement(link);
+  expect(link.closest('.relative')).toContainElement(screen.getByText('MIT'));
 });
 
 test('MemberCard: long handle sits in a min-w-0 column with truncate', () => {
@@ -67,7 +68,9 @@ test('cards have no nested interactive elements', () => {
     <>
       <ProjectCard project={rift} />
       <MemberCard member={longMember} />
-      <Card href="#x">Plain</Card>
+      <Card>
+        <CardLink href="#x">Plain</CardLink>
+      </Card>
     </>,
   );
   expect(container.querySelector('a a, a button')).toBeNull();
@@ -86,4 +89,19 @@ test('ChannelList rows show each channel description', () => {
     />,
   );
   expect(screen.getByText('Source repositories.')).toBeInTheDocument();
+});
+
+test('card links are named by their own visible text (no aria-labelledby), and stretch over the card', () => {
+  const { container } = render(
+    <>
+      <ProjectCard project={rift} />
+      <MemberCard member={longMember} />
+    </>,
+  );
+  for (const link of container.querySelectorAll('a')) {
+    expect(link).not.toHaveAttribute('aria-labelledby');
+    expect(link).toHaveClass('after:absolute', 'after:inset-0');
+  }
+  expect(screen.getByRole('link', { name: 'RIFT (opens in new tab)' }).closest('h3')).not.toBeNull();
+  expect(screen.getByRole('link', { name: 'Agralookinforsomwthing (opens in new tab)' }).closest('h3')).not.toBeNull();
 });

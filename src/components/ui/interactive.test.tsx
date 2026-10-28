@@ -120,3 +120,10 @@ describe('TerminalWindow tabs', () => {
     expect(screen.queryByRole('tablist')).toBeNull();
   });
 });
+
+test('the scrolling command area is keyboard focusable and labelled', () => {
+  render(<CodeBlock code={CMD} label="Install" />);
+  const scroller = screen.getByRole('region', { name: 'Install' });
+  expect(scroller).toHaveAttribute('tabindex', '0');
+  expect(scroller).toHaveTextContent(CMD);
+});
