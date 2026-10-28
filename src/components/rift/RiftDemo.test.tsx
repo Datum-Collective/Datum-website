@@ -2,7 +2,7 @@ import { act, render, screen } from '@testing-library/react';
 import { vi } from 'vitest';
 import { MotionProvider } from '../../context/MotionContext';
 import { observers, setReducedMotion } from '../../test/setup';
-import { RiftDemo } from './RiftDemo';
+import { RiftDemo, STEP_MS } from './RiftDemo';
 import { TRANSCRIPT } from './transcript';
 
 const renderDemo = () =>
@@ -68,4 +68,8 @@ test('Replay keeps keyboard focus on the button while it replays', () => {
   expect(replay).toHaveFocus();
   expect(replay).toHaveAttribute('aria-disabled', 'true');
   expect(visibleLines(container)).toBe(0);
+});
+
+test('plays 1.5x faster than the original 400ms per line', () => {
+  expect(STEP_MS).toBe(Math.round(400 / 1.5));
 });

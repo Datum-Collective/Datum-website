@@ -12,7 +12,8 @@ const TONES: Record<Tone, string> = {
   danger: 'text-danger',
   accent: 'text-accent',
 };
-const STEP_MS = 400; // --duration-slow
+/** Time between revealed lines: 1.5x faster than the original 400ms (--duration-slow). */
+export const STEP_MS = Math.round(400 / 1.5);
 
 /**
  * Plays an example session once, the first time it is half in view. With motion off it shows the finished session.
