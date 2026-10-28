@@ -21,3 +21,14 @@ test('no AI Studio leftovers', () => {
   expect(existsSync(resolve(root, 'metadata.json'))).toBe(false);
   expect(existsSync(resolve(root, '.env.example'))).toBe(false);
 });
+
+test.each(['rift', 'collective', 'contact'])('Netlify serves /%s directly (forced 200 rewrite, no trailing-slash redirect)', (page) => {
+  const toml = read('netlify.toml').replace(/\r\n/g, '\n');
+  const block = new RegExp(`\[\[redirects\]\]\n  from = "/${page}"\n  to = "/${page}/index.html"\n  status = 200\n  force = true`);
+  expect(toml).toMatch(block);
+});
+
+test('the web manifest is served with its proper content type', () => {
+  const toml = read('netlify.toml').replace(/\r\n/g, '\n');
+  expect(toml).toMatch(/\[\[headers\]\]\n  for = "\/site\.webmanifest"\n  \[headers\.values\]\n    Content-Type = "application\/manifest\+json"/);
+});

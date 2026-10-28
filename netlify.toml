@@ -5,18 +5,28 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# Serve the pages at clean URLs without a trailing-slash redirect. Unknown URLs fall through to 404.html.
+# Serve the pages at clean URLs without a trailing-slash redirect. `force` is needed because each page is a real
+# folder (rift/index.html), and Netlify would otherwise 301 /rift to /rift/ before these rules run.
+# Unknown URLs fall through to 404.html.
 [[redirects]]
   from = "/rift"
   to = "/rift/index.html"
   status = 200
+  force = true
 
 [[redirects]]
   from = "/collective"
   to = "/collective/index.html"
   status = 200
+  force = true
 
 [[redirects]]
   from = "/contact"
   to = "/contact/index.html"
   status = 200
+  force = true
+
+[[headers]]
+  for = "/site.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"
