@@ -91,3 +91,13 @@ test('Label with cursor appends a decorative blinking cursor', () => {
   expect(caret).toHaveAttribute('aria-hidden', 'true');
   expect(screen.getByText('Engineering collective')).toBeInTheDocument();
 });
+
+test('secondary buttons highlight amber on hover (border and text)', () => {
+  render(<Button href="/collective">Meet the collective</Button>);
+  expect(screen.getByRole('link', { name: 'Meet the collective' })).toHaveClass(
+    'border-border-control',
+    'text-text-primary',
+    'hover:border-accent',
+    'hover:text-accent',
+  );
+});
