@@ -34,7 +34,7 @@ export const Footer: React.FC = () => (
           <ul className="space-y-1 type-small">
             {SITE_LINKS.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} variant="plain" className="min-h-11 lg:min-h-8 text-text-secondary">
+                <Link href={l.href} variant="plain" className="min-h-11 lg:min-h-8 text-text-primary">
                   {l.label}
                 </Link>
               </li>
@@ -50,7 +50,7 @@ export const Footer: React.FC = () => (
           <ul className="flex flex-wrap gap-x-6 gap-y-1 type-small">
             {channels.map(({ name, href, icon: Glyph }) => (
               <li key={href}>
-                <Link href={href} external variant="plain" className="min-h-11 lg:min-h-8 gap-2 text-text-secondary">
+                <Link href={href} external variant="plain" className="min-h-11 lg:min-h-8 gap-2 text-text-primary">
                   <Glyph aria-hidden="true" className="h-4 w-4" />
                   {name}
                 </Link>
@@ -58,7 +58,7 @@ export const Footer: React.FC = () => (
             ))}
           </ul>
           <p className="type-small mt-3">
-            <Link href="/contact" variant="plain" className="min-h-11 lg:min-h-8 text-text-secondary">
+            <Link href="/contact" variant="plain" className="min-h-11 lg:min-h-8 text-text-primary">
               All channels and how to contribute
             </Link>
           </p>
@@ -66,7 +66,7 @@ export const Footer: React.FC = () => (
       </div>
 
       <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 type-small text-text-secondary">
-        <Link href={ORG_URL} external variant="plain" className="min-h-11 lg:min-h-8 text-text-secondary">
+        <Link href={ORG_URL} external variant="plain" className="min-h-11 lg:min-h-8 text-text-primary">
           Code on GitHub
         </Link>
       </div>
