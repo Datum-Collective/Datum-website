@@ -105,3 +105,11 @@ test('install notes the requirements per platform', () => {
   renderRift();
   expect(within(document.getElementById('install')!).getByText(/Requires curl and bash/)).toBeInTheDocument();
 });
+
+test('the banner reserves its space with explicit dimensions', () => {
+  offline();
+  renderRift();
+  const banner = screen.getByRole('img', { name: 'RIFT pixel banner' });
+  expect(banner).toHaveAttribute('width', '576');
+  expect(banner).toHaveAttribute('height', '192');
+});

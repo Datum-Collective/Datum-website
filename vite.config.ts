@@ -6,6 +6,7 @@ import type { IncomingMessage, ServerResponse } from 'http';
 import path from 'path';
 import { defineConfig, type Plugin } from 'vite';
 import { PUBLIC_PAGES, absolutizeSocialUrls, buildRobots, buildSitemap } from './src/lib/seo';
+import { fontPreloadTags } from './src/lib/fontPreload';
 
 const PAGES = ['rift', 'collective', 'contact'];
 
@@ -31,6 +32,17 @@ const socialUrls = (): Plugin => ({
     if (process.env.URL) {
       this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: buildSitemap(process.env.URL, PUBLIC_PAGES) });
     }
+  },
+});
+
+/** Preloads the hashed above-the-fold fonts so headings and body text don't swap in late. */
+const fontPreload = (): Plugin => ({
+  name: 'datum-font-preload',
+  apply: 'build',
+  transformIndexHtml(html, ctx) {
+    const tags = fontPreloadTags(Object.keys(ctx.bundle ?? {}));
+    return tags ? html.replace('</head>', `  ${tags}
+  </head>`) : html;
   },
 });
 
@@ -65,7 +77,7 @@ const siteRouting = (): Plugin => ({
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss(), siteRouting(), socialUrls()],
+    plugins: [react(), tailwindcss(), siteRouting(), socialUrls(), fontPreload()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
