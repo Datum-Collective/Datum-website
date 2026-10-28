@@ -193,3 +193,17 @@ test('the motion switch sits in the header: labelled on desktop, compact beside 
   expect(document.documentElement.dataset.motion).toBe('off');
   for (const s of within(header).getAllByRole('switch')) expect(s).toHaveAttribute('aria-checked', 'false');
 });
+
+test('every footer link uses the accent colour', () => {
+  render(
+    <MotionProvider>
+      <Footer />
+    </MotionProvider>,
+  );
+  const links = within(screen.getByRole('contentinfo')).getAllByRole('link');
+  expect(links.length).toBeGreaterThanOrEqual(10);
+  for (const l of links) {
+    expect(l).toHaveClass('text-accent');
+    expect(l).not.toHaveClass('text-text-secondary');
+  }
+});
