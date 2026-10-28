@@ -350,3 +350,14 @@ Direction from the lead designer: keep the cleaner structure, but bring back the
 - **Epochs:** original wording restored in sentence case; only the pinned version number was removed from one milestone.
 - **Contact:** each channel shows its original description.
 - **Still excluded** because they were not true: invented statuses ("All operational", "Active", "Online"), made-up commit and star counts, and the fictional `rift plan` / `rift.toml` commands.
+
+## Revision 2 (2026-10-28): one meaning for the nav underline
+
+Problem found in review: the nav mixed page links (RIFT, Collective) with in-page jump links (Projects, Contact). The underline meant "you are on this page" for some items and "this section is on screen" for others, the section marker never cleared, and Contact (in the footer) rarely triggered. These rules supersede wayfinding rules 1, 2, 4 and the footer description above.
+
+- **Every nav item is a page:** `Home` (`/`) · `RIFT` (`/rift`) · `Collective` (`/collective`) · `Contact` (`/contact`), plus the `GitHub ↗` button.
+- **The underline means one thing:** exactly one item, the page you are on, carries the accent underline and `aria-current="page"`. No scroll tracking anywhere.
+- **New page `/contact`:** intro, the four channels with their original descriptions, and the original "Contributing to Datum projects" note ending with "Open a pull request" and "Meet the collective". Tab title `Contact · Datum Collective`.
+- **Collective** no longer carries the contributing note; its sections are About, Members, Epochs.
+- **Footer** on every page: a compact row of the four channel links plus "All channels and how to contribute" (→ `/contact`); the full list lives only on the Contact page.
+- **Growth rule unchanged:** at 3+ projects a `/projects` page joins the nav.

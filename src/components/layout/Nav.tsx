@@ -1,43 +1,22 @@
-import React, { KeyboardEvent, useEffect, useRef, useState } from 'react';
+import React, { KeyboardEvent, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Container } from './Container';
 import { DatumLogo } from '../DatumLogo';
 import { ScrambleText } from '../ascii/ScrambleText';
 import { Button } from '../ui/Button';
 
+/** Every nav item is a page. The underline means one thing only: you are on this page. */
 export interface NavItem {
   label: string;
   href: string;
-  /** Element id on the current page to track while it's in view (e.g. "projects"). Omit for links to other pages. */
-  sectionId?: string;
 }
 
 interface NavProps {
   items: NavItem[];
-  /** href of the page being viewed; that item gets aria-current="page". */
+  /** href of the page being viewed; that item gets aria-current="page" and the underline. */
   current?: string;
   brandHref?: string;
   githubHref?: string;
-}
-
-/** Tracks which of the given sections is in the reading band of the viewport. Ids missing from the page are skipped. */
-function useCurrentSection(ids: string[]) {
-  const [current, setCurrent] = useState<string | null>(null);
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const hit = entries.find((e) => e.isIntersecting);
-        if (hit) setCurrent((hit.target as HTMLElement).id);
-      },
-      { rootMargin: '-40% 0px -55% 0px' },
-    );
-    ids.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
-  }, [ids.join('|')]);
-  return current;
 }
 
 const linkClass = (active: boolean) =>
@@ -47,12 +26,10 @@ const linkClass = (active: boolean) =>
 
 export const Nav: React.FC<NavProps> = ({ items, current, brandHref = '/', githubHref }) => {
   const [open, setOpen] = useState(false);
-  const inView = useCurrentSection(items.flatMap((i) => (i.sectionId ? [i.sectionId] : [])));
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  const ariaCurrent = (item: NavItem): 'page' | 'true' | undefined =>
-    item.href === current ? 'page' : item.sectionId && item.sectionId === inView ? 'true' : undefined;
+  const ariaCurrent = (item: NavItem): 'page' | undefined => (item.href === current ? 'page' : undefined);
 
   const close = (returnFocus: boolean) => {
     setOpen(false);

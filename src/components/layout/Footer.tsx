@@ -2,7 +2,6 @@ import React from 'react';
 import { Container } from './Container';
 import { MotionToggle } from './MotionToggle';
 import { Link } from '../ui/Link';
-import { ChannelList } from '../ui/ChannelList';
 import { DatumLogo } from '../DatumLogo';
 import { channels } from '../../content/channels';
 import { ORG_URL } from '../../content/site';
@@ -11,6 +10,7 @@ const SITE_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'RIFT', href: '/rift' },
   { label: 'Collective', href: '/collective' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 /** Same on every page. Holds the site's only Contact section (#contact), so the nav's Contact link works everywhere. */
@@ -47,7 +47,22 @@ export const Footer: React.FC = () => (
           <h2 id="contact-title" className="type-label mb-4 text-text-muted">
             Contact
           </h2>
-          <ChannelList channels={channels} />
+          {/* Compact on every page; the full list with descriptions lives on /contact. */}
+          <ul className="flex flex-wrap gap-x-6 gap-y-1 type-small">
+            {channels.map(({ name, href, icon: Glyph }) => (
+              <li key={href}>
+                <Link href={href} external variant="plain" className="min-h-11 lg:min-h-8 gap-2 text-text-secondary">
+                  <Glyph aria-hidden="true" className="h-4 w-4" />
+                  {name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="type-small mt-3">
+            <Link href="/contact" variant="plain" className="min-h-11 lg:min-h-8 text-text-secondary">
+              All channels and how to contribute
+            </Link>
+          </p>
         </section>
       </div>
 

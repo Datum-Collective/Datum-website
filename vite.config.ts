@@ -7,7 +7,7 @@ import path from 'path';
 import { defineConfig, type Plugin } from 'vite';
 import { absolutizeSocialUrls } from './src/lib/og';
 
-const PAGES = ['rift', 'collective'];
+const PAGES = ['rift', 'collective', 'contact'];
 
 /** Serves /rift and /collective without a trailing slash, matching the Netlify rewrites in netlify.toml. */
 const rewriteCleanUrls = (req: IncomingMessage, _res: ServerResponse, next: () => void) => {
@@ -67,6 +67,7 @@ export default defineConfig(() => {
           main: path.resolve(__dirname, 'index.html'),
           rift: path.resolve(__dirname, 'rift/index.html'),
           collective: path.resolve(__dirname, 'collective/index.html'),
+          contact: path.resolve(__dirname, 'contact/index.html'),
           notFound: path.resolve(__dirname, '404.html'),
           system: path.resolve(__dirname, 'system.html'),
         },

@@ -57,10 +57,10 @@ const members: Member[] = allMembers.filter((m) => ['shiv207', 'Agralookinforsom
 
 
 const NAV = [
-  { label: 'Color', href: '#color', sectionId: 'color' },
-  { label: 'Type', href: '#type', sectionId: 'type' },
-  { label: 'Components', href: '#buttons', sectionId: 'buttons' },
-  { label: 'ASCII', href: '#ascii', sectionId: 'ascii' },
+  { label: 'Color', href: '#color' },
+  { label: 'Type', href: '#type' },
+  { label: 'Components', href: '#buttons' },
+  { label: 'ASCII', href: '#ascii' },
 ];
 
 const SECTIONS: { id: string; label: string; title: string }[] = [

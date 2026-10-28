@@ -5,13 +5,12 @@ import { Section } from '../components/layout/Section';
 import { SectionHeader } from '../components/layout/SectionHeader';
 import { Label } from '../components/ui/Label';
 import { AsciiField } from '../components/ascii/AsciiField';
-import { Button } from '../components/ui/Button';
 import { MemberCard } from '../components/ui/MemberCard';
 import { Disclosure } from '../components/ui/Disclosure';
 import { NextStep } from '../components/ui/NextStep';
 import { members } from '../content/members';
 import { epochs } from '../content/epochs';
-import { ORG_URL, RIFT_REPO } from '../content/site';
+import { ORG_URL } from '../content/site';
 
 // The original About cards: Purpose, Philosophy, Structure.
 const PRINCIPLES = [
@@ -66,21 +65,8 @@ export const CollectivePage: React.FC = () => (
       </div>
     </Section>
 
-    <Section id="contribute">
-      <SectionHeader id="contribute" index="02" label="Contribute" title="Contributing to Datum projects" />
-      <p className="type-body measure text-text-secondary">
-        We welcome pull requests, RFCs, and bug reports directly via GitHub issues across our repositories. All
-        production code follows strict automated verification criteria.
-      </p>
-      <div className="mt-8">
-        <Button href={`${RIFT_REPO}/pulls`} external>
-          Open a pull request
-        </Button>
-      </div>
-    </Section>
-
     <Section id="members">
-      <SectionHeader id="members" index="03" label="Members" title="The people" />
+      <SectionHeader id="members" index="02" label="Members" title="The people" />
       <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {members.map((m) => (
           <li key={m.handle}>
@@ -91,7 +77,7 @@ export const CollectivePage: React.FC = () => (
     </Section>
 
     <Section id="epochs">
-      <SectionHeader id="epochs" index="04" label="Epochs" title="Where we've been, where we're going" />
+      <SectionHeader id="epochs" index="03" label="Epochs" title="Where we've been, where we're going" />
       <div className="border-t border-border-strong">
         {epochs.map((e) => (
           <Disclosure

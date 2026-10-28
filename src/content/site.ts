@@ -9,10 +9,10 @@ export const INSTALL_UNIX =
 export const INSTALL_WINDOWS =
   'irm https://raw.githubusercontent.com/Datum-Collective/RIFT-coding-agent/main/opencode/install.ps1 | iex';
 
-/** Primary navigation, identical on every page (spec: wayfinding rules 1–2). */
+/** Primary navigation, identical on every page. Every item is a page; the current one is underlined. */
 export const SITE_NAV = [
-  { label: 'Projects', href: '/#projects', sectionId: 'projects' },
+  { label: 'Home', href: '/' },
   { label: 'RIFT', href: '/rift' },
   { label: 'Collective', href: '/collective' },
-  { label: 'Contact', href: '#contact', sectionId: 'contact' },
+  { label: 'Contact', href: '/contact' },
 ];

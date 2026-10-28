@@ -21,7 +21,7 @@ test('nav marks Collective as the current page and the h1 matches', () => {
 test('sections exist in order with shareable ids', () => {
   renderPage();
   const ids = [...document.querySelectorAll('main section[id]')].map((s) => s.id);
-  expect(ids).toEqual(['principles', 'contribute', 'members', 'epochs']);
+  expect(ids).toEqual(['principles', 'members', 'epochs']);
 });
 
 test('renders 8 member cards with no commit counts or badges', () => {
@@ -71,16 +71,6 @@ test('principles restore Purpose, Philosophy and Structure with their tags', () 
   expect(within(section).getByText(/zero vanity metrics, zero hollow marketing/)).toBeInTheDocument();
   for (const tag of ['Focus: deterministic runtimes', 'Principle: radical transparency', 'Governance: RFC and peer review'])
     expect(within(section).getByText(tag)).toBeInTheDocument();
-});
-
-test('contributing restores the original note and pull request link', () => {
-  renderPage();
-  const section = document.getElementById('contribute')!;
-  expect(within(section).getByText(/We welcome pull requests, RFCs, and bug reports/)).toBeInTheDocument();
-  expect(within(section).getByRole('link', { name: 'Open a pull request (opens in new tab)' })).toHaveAttribute(
-    'href',
-    'https://github.com/Datum-Collective/RIFT-coding-agent/pulls',
-  );
 });
 
 test('the intro carries an ASCII field and a blinking cursor', () => {

@@ -19,7 +19,7 @@ export const HomePage: React.FC = () => {
   // RIFT's tags gain the live release version when GitHub answers; nothing is shown otherwise.
   const indexed = projects.map((p) => (p.href === '/rift' && version ? { ...p, tags: [...p.tags, version] } : p));
   return (
-  <PageShell>
+  <PageShell current="/">
     <div data-hero className="relative flex min-h-[70vh] items-end overflow-hidden border-b border-border bg-bg">
       <AsciiField fade="hero" />
       <Container className="relative py-16 md:py-24">

@@ -15,3 +15,8 @@
   from = "/collective"
   to = "/collective/index.html"
   status = 200
+
+[[redirects]]
+  from = "/contact"
+  to = "/contact/index.html"
+  status = 200
