@@ -6,7 +6,7 @@ export const epochs: Epoch[] = [
     id: 'epoch-02',
     tag: 'Epoch 02',
     title: 'Closed-loop verification runtimes',
-    period: 'Current · 2026',
+    period: 'Now',
     current: true,
     description:
       'Transitioning AI software agents from naive text autocomplete to deterministic runtime execution and self-testing environments. Core focus on RIFT engine stabilization, browser telemetry integration, and zero-hallucination verification loops.',

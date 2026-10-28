@@ -64,3 +64,7 @@ test('install commands match the RIFT README exactly', () => {
   );
   expect(RIFT_RELEASES).toBe(`${RIFT_REPO}/releases`);
 });
+
+test('the current epoch period reads "Now"', () => {
+  expect(epochs[0].period).toBe('Now');
+});

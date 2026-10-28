@@ -80,3 +80,17 @@ test('throws when offline', async () => {
 test('formats dates as "12 Oct 2026"', () => {
   expect(formatReleaseDate('2026-10-12T09:00:00Z')).toBe('12 Oct 2026');
 });
+
+test('formatReleaseDate returns an empty string for an invalid date instead of throwing', () => {
+  expect(formatReleaseDate('nope')).toBe('');
+});
+
+test('a cache entry with a malformed release is ignored and refetched', async () => {
+  localStorage.setItem(
+    'datum_releases_v1',
+    JSON.stringify({ at: Date.now(), releases: [{ tag: 'v1', name: 'x', url: 'https://x', publishedAt: 'nope' }] }),
+  );
+  fetchMock.mockReturnValue(ok([api()]));
+  await fetchReleases(1);
+  expect(fetchMock).toHaveBeenCalledTimes(1);
+});

@@ -47,7 +47,12 @@ const siteRouting = (): Plugin => ({
     const outDir = path.resolve(server.config.root, server.config.build.outDir);
     server.middlewares.use(rewriteCleanUrls);
     server.middlewares.use((req, res, next) => {
-      const pathname = decodeURIComponent((req.url ?? '/').split('?')[0]);
+      let pathname: string;
+      try {
+        pathname = decodeURIComponent((req.url ?? '/').split('?')[0]);
+      } catch {
+        pathname = '/__malformed__'; // falls through to the 404 page below
+      }
       const file = path.join(outDir, pathname);
       if (existsSync(file) && !pathname.endsWith('/')) return next();
       if (pathname.endsWith('/') && existsSync(path.join(file, 'index.html'))) return next();

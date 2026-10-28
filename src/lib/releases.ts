@@ -22,12 +22,21 @@ interface ApiRelease {
   prerelease: boolean;
 }
 
+const isValidDate = (iso: unknown) => typeof iso === 'string' && !Number.isNaN(Date.parse(iso));
+
+/** Guards against corrupted or hand-edited cache entries, which would otherwise crash date formatting. */
+function isRelease(r: unknown): r is Release {
+  const x = r as Release;
+  return !!x && typeof x.tag === 'string' && typeof x.name === 'string' && typeof x.url === 'string' && isValidDate(x.publishedAt);
+}
+
 function readCache(): Release[] | null {
   try {
     const raw = localStorage.getItem(CACHE_KEY);
     if (!raw) return null;
     const { at, releases } = JSON.parse(raw);
-    return typeof at === 'number' && Array.isArray(releases) && Date.now() - at < CACHE_MS ? releases : null;
+    const fresh = typeof at === 'number' && Date.now() - at < CACHE_MS;
+    return fresh && Array.isArray(releases) && releases.every(isRelease) ? releases : null;
   } catch {
     return null;
   }
@@ -78,6 +87,7 @@ export function useLatestVersion(): string | null {
 }
 
 export function formatReleaseDate(iso: string): string {
+  if (!isValidDate(iso)) return '';
   return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(
     new Date(iso),
   );
