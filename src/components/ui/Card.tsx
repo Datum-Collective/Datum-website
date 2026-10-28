@@ -7,7 +7,7 @@ import React, { ReactNode } from 'react';
  */
 export const Card: React.FC<{ children: ReactNode; className?: string }> = ({ children, className = '' }) => (
   <div
-    className={`group relative border border-border-strong bg-surface-1 transition-colors duration-(--duration-fast) ease-(--ease-out) hover:border-border-control hover:bg-surface-2 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-accent ${className}`}
+    className={`group relative border border-border-strong bg-surface-1 transition-colors duration-(--duration-fast) ease-(--ease-out) hover:border-border-control hover:bg-surface-2 ${className}`}
   >
     {children}
   </div>
@@ -20,12 +20,12 @@ interface CardLinkProps {
   className?: string;
 }
 
-/** The single link inside a card; `after:` stretches it over the card. Focus is drawn on the card itself. */
+/** The single link inside a card; `after:` stretches it over the card and carries the focus ring (no :has needed). */
 export const CardLink: React.FC<CardLinkProps> = ({ href, external = false, children, className = '' }) => (
   <a
     href={href}
     {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
-    className={`after:absolute after:inset-0 after:content-[''] focus-visible:outline-none ${className}`}
+    className={`after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent ${className}`}
   >
     {children}
     {external && (

@@ -6,7 +6,7 @@ import type { Project } from '../../types/content';
 
 /** One row of the index: the project name is the link, stretched over the whole row. */
 const ProjectRow: React.FC<{ project: Project }> = ({ project }) => (
-  <li className="group relative grid min-h-24 grid-cols-[auto_1fr_auto] items-start gap-x-6 gap-y-3 border-b border-border-strong py-6 transition-colors duration-(--duration-fast) hover:bg-surface-1 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-accent md:grid-cols-[6rem_12rem_1fr_auto] md:items-center">
+  <li className="group relative grid min-h-24 grid-cols-[auto_1fr_auto] items-start gap-x-6 gap-y-3 border-b border-border-strong py-6 transition-colors duration-(--duration-fast) hover:bg-surface-1 md:grid-cols-[6rem_12rem_1fr_auto] md:items-center">
     <span className="type-label pt-1 text-accent md:pt-0">{project.number}</span>
     <h3 className="type-h3 text-text-primary">
       <CardLink href={project.href}>{project.name}</CardLink>

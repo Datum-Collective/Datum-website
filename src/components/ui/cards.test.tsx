@@ -105,3 +105,10 @@ test('card links are named by their own visible text (no aria-labelledby), and s
   expect(screen.getByRole('link', { name: 'RIFT (opens in new tab)' }).closest('h3')).not.toBeNull();
   expect(screen.getByRole('link', { name: 'Agralookinforsomwthing (opens in new tab)' }).closest('h3')).not.toBeNull();
 });
+
+test('card focus ring is drawn on the link itself (no :has dependency)', () => {
+  const { container } = render(<ProjectCard project={rift} />);
+  const link = container.querySelector('a')!;
+  expect(link).toHaveClass('focus-visible:after:outline-2', 'focus-visible:after:outline-accent');
+  expect(container.innerHTML).not.toContain('has-[a:focus-visible]');
+});
