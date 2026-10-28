@@ -194,7 +194,7 @@ test('the motion switch sits in the header: labelled on desktop, compact beside 
   for (const s of within(header).getAllByRole('switch')) expect(s).toHaveAttribute('aria-checked', 'false');
 });
 
-test('every footer link uses the accent colour', () => {
+test('footer links rest in the secondary colour and turn gold only on hover', () => {
   render(
     <MotionProvider>
       <Footer />
@@ -203,7 +203,7 @@ test('every footer link uses the accent colour', () => {
   const links = within(screen.getByRole('contentinfo')).getAllByRole('link');
   expect(links.length).toBeGreaterThanOrEqual(10);
   for (const l of links) {
-    expect(l).toHaveClass('text-accent');
-    expect(l).not.toHaveClass('text-text-secondary');
+    expect(l).toHaveClass('text-text-secondary', 'hover:text-accent');
+    expect(l).not.toHaveClass('text-accent');
   }
 });

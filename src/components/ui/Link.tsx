@@ -15,7 +15,7 @@ export const Link: React.FC<LinkProps> = ({ href, children, external = false, va
   const look =
     variant === 'inline'
       ? 'underline decoration-border-control underline-offset-4 hover:text-accent hover:decoration-accent'
-      : 'hover:text-text-primary';
+      : 'hover:text-accent'; // rests in its own colour; gold only on hover, like inline links
 
   return (
     <a
