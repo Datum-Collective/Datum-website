@@ -4,6 +4,7 @@ import { Container } from './Container';
 import { DatumLogo } from '../DatumLogo';
 import { ScrambleText } from '../ascii/ScrambleText';
 import { Button } from '../ui/Button';
+import { MotionToggle } from './MotionToggle';
 
 /** Every nav item is a page. The underline means one thing only: you are on this page. */
 export interface NavItem {
@@ -83,6 +84,7 @@ export const Nav: React.FC<NavProps> = ({ items, current, brandHref = '/', githu
                 ))}
               </ul>
             </nav>
+            <MotionToggle />
             {githubHref && (
               <Button href={githubHref} external size="sm">
                 GitHub
@@ -90,17 +92,20 @@ export const Nav: React.FC<NavProps> = ({ items, current, brandHref = '/', githu
             )}
           </div>
 
-          <button
-            ref={buttonRef}
-            type="button"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => setOpen((o) => !o)}
-            className="md:hidden inline-flex min-h-11 min-w-11 items-center justify-center gap-2 type-small text-text-primary"
-          >
-            {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
-            Menu
-          </button>
+          <div className="flex items-center gap-1 md:hidden">
+            <MotionToggle compact />
+            <button
+              ref={buttonRef}
+              type="button"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={() => setOpen((o) => !o)}
+              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 type-small text-text-primary"
+            >
+              {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+              Menu
+            </button>
+          </div>
         </Container>
 
         <div

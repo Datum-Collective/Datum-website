@@ -100,7 +100,7 @@ test('SkipLink points at #main', () => {
   expect(screen.getByRole('link', { name: 'Skip to content' })).toHaveAttribute('href', '#main');
 });
 
-test('Footer carries the licence line, the org link and the motion switch', () => {
+test('Footer carries the licence line and org link, and no motion switch', () => {
   render(
     <MotionProvider>
       <Footer />
@@ -112,7 +112,7 @@ test('Footer carries the licence line, the org link and the motion switch', () =
     'href',
     'https://github.com/Datum-Collective',
   );
-  expect(within(footer).getByRole('switch')).toBeInTheDocument();
+  expect(within(footer).queryByRole('switch')).toBeNull();
 });
 
 test('desktop nav links keep a 44px hit area below 1024px', () => {
@@ -173,4 +173,23 @@ test('footer site links are internal', () => {
   const site = screen.getByRole('navigation', { name: 'Site' });
   expect(within(site).getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual(['/', '/rift', '/collective', '/contact']);
   for (const l of within(site).getAllByRole('link')) expect(l).not.toHaveAttribute('target');
+});
+
+test('the motion switch sits in the header: labelled on desktop, compact beside Menu on phones', async () => {
+  render(
+    <MotionProvider>
+      <Nav items={siteItems} current="/" />
+    </MotionProvider>,
+  );
+  const header = screen.getByRole('banner');
+  const switches = within(header).getAllByRole('switch');
+  expect(switches).toHaveLength(2);
+  const [desktop, compact] = switches;
+  expect(desktop).toHaveTextContent('Motion: on');
+  expect(desktop.closest('.md\\:flex')).not.toBeNull();
+  expect(compact).toHaveAccessibleName('Motion');
+  expect(compact.closest('.md\\:hidden')).not.toBeNull();
+  await userEvent.click(compact);
+  expect(document.documentElement.dataset.motion).toBe('off');
+  for (const s of within(header).getAllByRole('switch')) expect(s).toHaveAttribute('aria-checked', 'false');
 });

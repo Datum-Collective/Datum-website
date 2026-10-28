@@ -361,3 +361,8 @@ Problem found in review: the nav mixed page links (RIFT, Collective) with in-pag
 - **Collective** no longer carries the contributing note; its sections are About, Members, Epochs.
 - **Footer** on every page: a compact row of the four channel links plus "All channels and how to contribute" (→ `/contact`); the full list lives only on the Contact page.
 - **Growth rule unchanged:** at 3+ projects a `/projects` page joins the nav.
+
+## Revision 3 (2026-10-28): motion switch where the motion is
+
+- The Motion switch moves from the footer into the sticky header on every page: a labelled `Motion: on/off` switch beside the GitHub button on desktop, and a compact pause/play icon switch (accessible name "Motion", 44×44px) beside the Menu button on phones. The footer no longer has one.
+- Default stays as specified in phase 1: motion follows the visitor's OS reduced-motion setting, and the switch overrides it in either direction and is remembered.

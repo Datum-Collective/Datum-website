@@ -1,6 +1,5 @@
 import React from 'react';
 import { Container } from './Container';
-import { MotionToggle } from './MotionToggle';
 import { Link } from '../ui/Link';
 import { DatumLogo } from '../DatumLogo';
 import { channels } from '../../content/channels';
@@ -67,7 +66,6 @@ export const Footer: React.FC = () => (
       </div>
 
       <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 type-small text-text-secondary">
-        <MotionToggle />
         <Link href={ORG_URL} external variant="plain" className="min-h-11 lg:min-h-8">
           Code on GitHub
         </Link>
