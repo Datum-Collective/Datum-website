@@ -5,8 +5,8 @@ The website for [Datum Collective](https://github.com/Datum-Collective), an inde
 This repository is a redesign of the site. The work runs in three phases:
 
 1. **Design system**: tokens, type, motion and shared components. *(done)*
-2. **Information architecture**: page structure, section order and content. *(in progress)*
-3. **Fixes and polish**: real data, accessibility, performance and final QA.
+2. **Information architecture**: page structure, section order and content. *(done)*
+3. **Fixes and polish**: real data, accessibility, performance and final QA. *(done)*
 
 ## Stack
 
@@ -56,6 +56,16 @@ Design decisions and the build plan for each phase live in `docs/design/`.
 - Dark only, square corners, no shadows or glows.
 - Status colours appear only for real states, never as decoration.
 - WCAG 2.2 AA, fully keyboard-operable, reduced motion respected.
+
+## Launch checklist
+
+When the site is ready to go public:
+
+1. In Netlify, turn off visitor protection: **Project configuration → Access & security → Visitor access → Site protection: none**.
+2. Check each share preview with [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/), by posting a link in an X draft, and by sending a link in WhatsApp. Check `/`, `/rift`, `/collective` and `/contact`. Each should show its own image, title and description.
+3. Add the site to [Google Search Console](https://search.google.com/search-console) and submit `/sitemap.xml`.
+4. Make the GitHub repository public, if you want the code visible.
+5. Optional: connect a custom domain in Netlify. Canonical URLs, the sitemap and share previews pick it up automatically on the next deploy.
 
 ## Licence
 
