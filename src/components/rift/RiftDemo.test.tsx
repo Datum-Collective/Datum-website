@@ -70,6 +70,20 @@ test('Replay keeps keyboard focus on the button while it replays', () => {
   expect(visibleLines(container)).toBe(0);
 });
 
-test('plays 1.5x faster than the original 400ms per line', () => {
-  expect(STEP_MS).toBe(Math.round(400 / 1.5));
+test('reveals a line every 150ms', () => {
+  expect(STEP_MS).toBe(150);
+});
+
+test('lines rise and fade in smoothly: hidden lines sit lower and transparent, revealed lines settle', () => {
+  const { container } = renderDemo();
+  const io = observers.find((o) => o.elements.size > 0)!;
+  act(() => io.trigger([{ isIntersecting: true, intersectionRatio: 0.6 }]));
+  act(() => vi.advanceTimersByTime(STEP_MS * 2));
+  const lines = [...container.querySelectorAll('[data-line]')];
+  const shown = lines.filter((l) => !l.hasAttribute('data-pending'));
+  const pending = lines.filter((l) => l.hasAttribute('data-pending'));
+  expect(shown.length).toBeGreaterThan(0);
+  for (const l of shown) expect(l).toHaveClass('opacity-100', 'translate-y-0');
+  for (const l of pending) expect(l).toHaveClass('opacity-0', 'translate-y-1');
+  for (const l of lines) expect(l).toHaveClass('transition-[opacity,translate]', 'ease-(--ease-out)');
 });

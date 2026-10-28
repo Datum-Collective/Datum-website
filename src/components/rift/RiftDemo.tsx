@@ -12,8 +12,8 @@ const TONES: Record<Tone, string> = {
   danger: 'text-danger',
   accent: 'text-accent',
 };
-/** Time between revealed lines: 1.5x faster than the original 400ms (--duration-slow). */
-export const STEP_MS = Math.round(400 / 1.5);
+/** Time between revealed lines. Shorter than the 400ms fade, so lines overlap into a smooth cascade. */
+export const STEP_MS = 150;
 
 /**
  * Plays an example session once, the first time it is half in view. With motion off it shows the finished session.
@@ -66,7 +66,9 @@ export const RiftDemo: React.FC = () => {
               key={i}
               data-line
               data-pending={i >= visible ? '' : undefined}
-              className={`${TONES[line.tone]} transition-opacity duration-(--duration-base) ${i >= visible ? 'opacity-0' : 'opacity-100'}`}
+              className={`${TONES[line.tone]} transition-[opacity,translate] duration-(--duration-slow) ease-(--ease-out) ${
+                i >= visible ? 'translate-y-1 opacity-0' : 'translate-y-0 opacity-100'
+              }`}
             >
               {line.text}
             </p>
