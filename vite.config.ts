@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from 'fs';
 import type { IncomingMessage, ServerResponse } from 'http';
 import path from 'path';
 import { defineConfig, type Plugin } from 'vite';
-import { absolutizeSocialUrls } from './src/lib/og';
+import { PUBLIC_PAGES, absolutizeSocialUrls, buildRobots, buildSitemap } from './src/lib/seo';
 
 const PAGES = ['rift', 'collective', 'contact'];
 
@@ -16,7 +16,7 @@ const rewriteCleanUrls = (req: IncomingMessage, _res: ServerResponse, next: () =
   next();
 };
 
-/** Absolute og:image/twitter:image URLs and og:url, using Netlify's URL env var at build time. */
+/** Absolute social URLs, canonical links, robots.txt and sitemap.xml, using Netlify's URL env var at build time. */
 const socialUrls = (): Plugin => ({
   name: 'datum-social-urls',
   apply: 'build',
@@ -24,6 +24,13 @@ const socialUrls = (): Plugin => ({
     const rel = path.relative(__dirname, ctx.filename).split(path.sep).join('/');
     const pagePath = rel === 'index.html' ? '/' : `/${rel.replace(/\/?index\.html$/, '').replace(/\.html$/, '')}`;
     return absolutizeSocialUrls(html, process.env.URL, pagePath);
+  },
+  generateBundle() {
+    // robots.txt always; sitemap.xml only when Netlify's URL is known, so no relative or undefined URLs ship.
+    this.emitFile({ type: 'asset', fileName: 'robots.txt', source: buildRobots(process.env.URL) });
+    if (process.env.URL) {
+      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: buildSitemap(process.env.URL, PUBLIC_PAGES) });
+    }
   },
 });
 
