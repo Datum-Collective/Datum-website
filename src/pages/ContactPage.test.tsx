@@ -37,7 +37,7 @@ test('carries the original contributing note and pull request link', () => {
 
 test('ends with a next step back into the site', () => {
   renderPage();
-  expect(screen.getByRole('link', { name: 'Meet the collective' })).toHaveAttribute('href', '/collective');
+  expect(screen.getByRole('link', { name: 'Meet the people' })).toHaveAttribute('href', '/#members');
 });
 
 test('contact/index.html has the right title and entry', () => {

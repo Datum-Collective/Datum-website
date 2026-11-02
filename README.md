@@ -62,7 +62,7 @@ Design decisions and the build plan for each phase live in `docs/design/`.
 When the site is ready to go public:
 
 1. In Netlify, turn off visitor protection: **Project configuration → Access & security → Visitor access → Site protection: none**.
-2. Check each share preview with [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/), by posting a link in an X draft, and by sending a link in WhatsApp. Check `/`, `/rift`, `/collective` and `/contact`. Each should show its own image, title and description.
+2. Check each share preview with [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/), by posting a link in an X draft, and by sending a link in WhatsApp. Check `/`, `/rift` and `/contact`. Each should show its own image, title and description.
 3. Add the site to [Google Search Console](https://search.google.com/search-console) and submit `/sitemap.xml`.
 4. Make the GitHub repository public, if you want the code visible.
 5. Optional: connect a custom domain in Netlify. Canonical URLs, the sitemap and share previews pick it up automatically on the next deploy.

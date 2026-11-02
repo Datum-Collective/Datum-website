@@ -366,3 +366,14 @@ Problem found in review: the nav mixed page links (RIFT, Collective) with in-pag
 
 - The Motion switch moves from the footer into the sticky header on every page: a labelled `Motion: on/off` switch beside the GitHub button on desktop, and a compact pause/play icon switch (accessible name "Motion", 44×44px) beside the Menu button on phones. The footer no longer has one.
 - Default stays as specified in phase 1: motion follows the visitor's OS reduced-motion setting, and the switch overrides it in either direction and is remembered.
+
+## Revision 4 (2026-11-02): Home is Datum, RIFT is its product
+
+Founder review: Home should explain what Datum is, and RIFT should read as one product Datum offers. The Collective page's content becomes Home. These rules supersede the Home and Collective sections and the nav list in Revision 2.
+
+- **Nav:** `Home` (`/`) · `RIFT` (`/rift`) · `Contact` (`/contact`), plus `GitHub ↗`. Same single underline rule. When a second product ships, `RIFT` becomes `Products`.
+- **Home, in order:** hero (tagline and lead unchanged; `Explore RIFT` primary, `Meet the people` secondary → `#members`), `01 About` (the original collective description and the Purpose / Philosophy / Structure cards, id `about`), the mission band, `02 Products` (the index with RIFT as product 01 and its live version, id `projects`), `03 Members` (all member cards, id `members`), `04 Epochs` (id `epochs`), then `Contribute on GitHub` and `Get in touch` (→ `/contact`).
+- **Release notes** appear only on the RIFT page; Home no longer has a Latest section.
+- **RIFT page:** labelled as a Datum product; its people link goes to `/#members`.
+- **`/collective` is retired:** Netlify answers `/collective` with a 301 to `/`; the browser keeps any fragment, so `/collective#members` lands on `/#members`. `/#principles` forwards to `/#about`. Old one-page anchors `#about`, `#members` and `#epochs` now exist on Home again, so they are no longer forwarded.
+- Sitemap, canonicals and share images cover `/`, `/rift` and `/contact`.

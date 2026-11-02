@@ -21,7 +21,7 @@ test('canonical link is added for the page when a site URL is known', () => {
 test('sitemap lists exactly the four public pages with absolute URLs', () => {
   const xml = buildSitemap('https://x.app', PUBLIC_PAGES);
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  expect(locs).toEqual(['https://x.app/', 'https://x.app/rift', 'https://x.app/collective', 'https://x.app/contact']);
+  expect(locs).toEqual(['https://x.app/', 'https://x.app/rift', 'https://x.app/contact']);
   expect(xml).toMatch(/^<\?xml version="1.0" encoding="UTF-8"\?>/);
   expect(xml).not.toContain('system');
 });

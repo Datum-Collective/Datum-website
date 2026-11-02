@@ -4,14 +4,12 @@ import React from 'react';
 import { MotionProvider } from '../context/MotionContext';
 import { HomePage } from './HomePage';
 import { RiftPage } from './RiftPage';
-import { CollectivePage } from './CollectivePage';
 import { NotFoundPage } from './NotFoundPage';
 import { ContactPage } from './ContactPage';
 
 const PAGES: Record<string, React.FC> = {
   '/': HomePage,
   '/rift': RiftPage,
-  '/collective': CollectivePage,
   '/contact': ContactPage,
   '/404': NotFoundPage,
 };
@@ -61,7 +59,7 @@ describe.each(Object.entries(PAGES))('links on %s', (_path, Page) => {
       if (/^https?:\/\//.test(href)) continue;
       if (href.startsWith('/#')) expect(home.has(href.slice(2)), `${href} missing on Home`).toBe(true);
       else if (href.startsWith('#')) expect(ids.has(href.slice(1)), `${href} missing on this page`).toBe(true);
-      else expect(['/', '/rift', '/collective', '/contact'], `unknown page ${href}`).toContain(href);
+      else expect(['/', '/rift', '/contact'], `unknown page ${href}`).toContain(href);
     }
   });
 

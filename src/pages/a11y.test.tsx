@@ -5,7 +5,6 @@ import { vi } from 'vitest';
 import { MotionProvider } from '../context/MotionContext';
 import { HomePage } from './HomePage';
 import { RiftPage } from './RiftPage';
-import { CollectivePage } from './CollectivePage';
 import { ContactPage } from './ContactPage';
 import { NotFoundPage } from './NotFoundPage';
 import { SystemPage } from '../system/SystemPage';
@@ -13,7 +12,6 @@ import { SystemPage } from '../system/SystemPage';
 const PAGES: [string, React.FC][] = [
   ['Home', HomePage],
   ['RIFT', RiftPage],
-  ['Collective', CollectivePage],
   ['Contact', ContactPage],
   ['404', NotFoundPage],
   ['Style guide', SystemPage],

@@ -1,9 +1,8 @@
-// Anchors from the original one-page site, mapped to where that content lives now.
+// Anchors that no longer exist on Home, mapped to where that content lives now.
+// #about, #members and #epochs are Home sections again, so they need no forwarding.
 const LEGACY: Record<string, string> = {
-  '#about': '/collective#principles',
-  '#members': '/collective#members',
-  '#epochs': '/collective#epochs',
   '#contact': '/contact',
+  '#principles': '/#about', // from the retired /collective page (its 301 keeps the fragment)
 };
 
 /** Where an old shared link like `/#members` should go, or null for anchors that still exist on Home. */

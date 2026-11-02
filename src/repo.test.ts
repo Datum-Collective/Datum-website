@@ -22,7 +22,7 @@ test('no AI Studio leftovers', () => {
   expect(existsSync(resolve(root, '.env.example'))).toBe(false);
 });
 
-test.each(['rift', 'collective', 'contact'])('Netlify serves /%s directly (forced 200 rewrite, no trailing-slash redirect)', (page) => {
+test.each(['rift', 'contact'])('Netlify serves /%s directly (forced 200 rewrite, no trailing-slash redirect)', (page) => {
   const toml = read('netlify.toml').replace(/\r\n/g, '\n');
   const block = new RegExp(
     String.raw`\[\[redirects\]\]\n  from = "/${page}"\n  to = "/${page}/index\.html"\n  status = 200\n  force = true`,

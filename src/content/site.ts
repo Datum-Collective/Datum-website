@@ -13,6 +13,5 @@ export const INSTALL_WINDOWS =
 export const SITE_NAV = [
   { label: 'Home', href: '/' },
   { label: 'RIFT', href: '/rift' },
-  { label: 'Collective', href: '/collective' },
   { label: 'Contact', href: '/contact' },
 ];

@@ -25,26 +25,62 @@ test('has exactly one h1, the tagline, with the concrete lead below it', () => {
   ).toBeInTheDocument();
 });
 
-test('sections appear in the spec order: latest, projects, people', () => {
+test('sections appear in order: about, products, members, epochs', () => {
   renderHome();
-  const names = ["What we're shipping", 'What we build', "There's so much left to build"];
-  const regions = names.map((name) => screen.getByRole('region', { name }));
-  expect(regions.map((r) => r.id)).toEqual(['latest', 'projects', 'people']);
-  for (let i = 1; i < regions.length; i++)
-    expect(regions[i - 1].compareDocumentPosition(regions[i]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  const ids = [...document.querySelectorAll('main section[id]')].map((s) => s.id);
+  expect(ids).toEqual(['about', 'projects', 'members', 'epochs']);
 });
 
-test('mission line sits between Latest and Projects', () => {
+test('Home explains Datum with the original description and Purpose, Philosophy, Structure', () => {
   renderHome();
-  expect(screen.getByText('Software should prove its work. We build the tools that make it.')).toBeInTheDocument();
+  const about = screen.getByRole('region', { name: 'What Datum is' });
+  expect(within(about).getByText(/focused on autonomous systems, verification runtimes, and developer tooling/)).toBeInTheDocument();
+  for (const title of ['Verification over prediction', 'Uncompromising craft', 'Distributed guild'])
+    expect(within(about).getByRole('heading', { level: 3, name: title })).toBeInTheDocument();
+  for (const tag of ['Focus: deterministic runtimes', 'Principle: radical transparency', 'Governance: RFC and peer review'])
+    expect(within(about).getByText(tag)).toBeInTheDocument();
 });
 
-test('hero primary goes to /rift and secondary to /collective, both internal', () => {
+test('mission line sits between About and Products', () => {
+  renderHome();
+  const mission = screen.getByText('Software should prove its work. We build the tools that make it.');
+  const about = document.getElementById('about')!;
+  const projects = document.getElementById('projects')!;
+  expect(about.compareDocumentPosition(mission) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(mission.compareDocumentPosition(projects) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+});
+
+test('hero primary goes to /rift and secondary to the members section', () => {
   renderHome();
   const explore = screen.getByRole('link', { name: 'Explore RIFT' });
   expect(explore).toHaveAttribute('href', '/rift');
   expect(explore).not.toHaveAttribute('target');
-  expect(screen.getAllByRole('link', { name: 'Meet the collective' })[0]).toHaveAttribute('href', '/collective');
+  expect(screen.getByRole('link', { name: 'Meet the people' })).toHaveAttribute('href', '#members');
+});
+
+test('all 8 members appear as h3 cards under the Members h2', () => {
+  renderHome();
+  const section = document.getElementById('members')!;
+  expect(within(section).getAllByRole('heading', { level: 3 })).toHaveLength(8);
+  expect(section.textContent).not.toMatch(/\bcommits\b|\bowner\b|\bactive\b/i);
+});
+
+test('only the current epoch is expanded at first', () => {
+  renderHome();
+  const toggles = within(document.getElementById('epochs')!).getAllByRole('button');
+  expect(toggles.map((b) => b.getAttribute('aria-expanded'))).toEqual(['true', 'false', 'false']);
+});
+
+test('release notes are not on Home; they live on the RIFT page', () => {
+  renderHome();
+  expect(document.getElementById('latest')).toBeNull();
+  expect(screen.queryByText('Release notes live on GitHub')).toBeNull();
+});
+
+test('ends with contribute (external) and get in touch (/contact)', () => {
+  renderHome();
+  expect(screen.getByRole('link', { name: 'Contribute on GitHub (opens in new tab)' })).toHaveAttribute('href', 'https://github.com/Datum-Collective');
+  expect(screen.getByRole('link', { name: 'Get in touch' })).toHaveAttribute('href', '/contact');
 });
 
 test('at most one primary action per section', () => {
@@ -56,11 +92,10 @@ test('at most one primary action per section', () => {
   expect(hero.querySelectorAll('.bg-primary-fill')).toHaveLength(1);
 });
 
-test('projects index links RIFT and people row counts 8 members', () => {
+test('the products index links RIFT', () => {
   renderHome();
   const projects = screen.getByRole('region', { name: 'What we build' });
   expect(within(projects).getByRole('link', { name: 'RIFT' })).toHaveAttribute('href', '/rift');
-  expect(screen.getByText('8 engineers, building in the open.')).toBeInTheDocument();
 });
 
 test('index.html sets the page title and points at the home entry', () => {

@@ -8,7 +8,6 @@ import { ORG_URL } from '../../content/site';
 const SITE_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'RIFT', href: '/rift' },
-  { label: 'Collective', href: '/collective' },
   { label: 'Contact', href: '/contact' },
 ];
 

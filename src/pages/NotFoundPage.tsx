@@ -16,7 +16,7 @@ const ART = [
 const DESTINATIONS = [
   { label: 'Home', href: '/' },
   { label: 'RIFT', href: '/rift' },
-  { label: 'Collective', href: '/collective' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 export const NotFoundPage: React.FC = () => (
