@@ -31,7 +31,7 @@ export const HomePage: React.FC = () => {
         </Label>
         <h1 className="type-display max-w-[18ch] text-text-primary">Tools for a more capable tomorrow.</h1>
         <p className="type-lead measure mt-6 text-text-secondary">
-          An independent engineering collective building open-source tools that verify their own work.
+          A group of technically curious people building across software, robotics and research.
         </p>
         <NextStep
           className="mt-10"
@@ -66,7 +66,7 @@ export const HomePage: React.FC = () => {
       <AsciiField fade="hero" />
       <Container className="relative py-16 md:py-24">
         <p className="type-h2 measure text-text-primary">
-          Software should prove its work. We build the tools that make it.
+          Ideas become experiments. Experiments become systems.
         </p>
       </Container>
     </div>

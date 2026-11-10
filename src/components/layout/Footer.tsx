@@ -24,7 +24,7 @@ export const Footer: React.FC = () => (
             <span className="type-label">Datum Collective</span>
           </span>
           <p className="type-small measure mt-4 text-text-secondary">
-            An independent engineering collective. Open source, MIT licensed.
+            An independent collective building across software, robotics and research.
           </p>
         </div>
 

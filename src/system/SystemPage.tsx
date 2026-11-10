@@ -33,7 +33,7 @@ const TYPE_STYLES: { name: string; spec: string; sample: string }[] = [
   { name: 'h2', spec: 'Plex Sans 500 · 28–36px', sample: 'About the collective' },
   { name: 'h3', spec: 'Plex Sans 500 · 20px', sample: 'RIFT' },
   { name: 'h4', spec: 'Plex Sans 500 · 17px', sample: 'Shivamsh' },
-  { name: 'lead', spec: 'Plex Mono 400 · 16px', sample: 'An independent engineering collective building open-source verification tools.' },
+  { name: 'lead', spec: 'Plex Mono 400 · 16px', sample: 'A group of technically curious people building across software, robotics and research.' },
   { name: 'body', spec: 'Plex Mono 400 · 15px', sample: 'RIFT runs your tests, typecheck and lint after every change, then checks its own summary against the git diff.' },
   { name: 'small', spec: 'Plex Mono 400 · 13px', sample: 'Agent runtime, feedback loop orchestration, developer experience.' },
   { name: 'label', spec: 'Plex Mono 500 · 12px · caps', sample: '01 / About' },
@@ -248,7 +248,7 @@ export const SystemPage: React.FC = () => (
       <Section id="disclosure">
         {header('disclosure')}
         <div className="border-t border-border-strong">
-          <Disclosure id="d-epoch-02" defaultOpen summary={<span className="type-h3">Epoch 02 · Closed-loop verification</span>}>
+          <Disclosure id="d-epoch-02" defaultOpen summary={<span className="type-h3">Epoch 02 · Expansion</span>}>
             <p className="type-body measure text-text-secondary">
               Moving coding agents from text completion to running real tests in real runtimes.
             </p>

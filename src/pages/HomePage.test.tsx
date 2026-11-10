@@ -21,7 +21,7 @@ test('has exactly one h1, the tagline, with the concrete lead below it', () => {
   expect(h1s).toHaveLength(1);
   expect(h1s[0]).toHaveTextContent('Tools for a more capable tomorrow.');
   expect(
-    screen.getByText('An independent engineering collective building open-source tools that verify their own work.'),
+    screen.getByText('A group of technically curious people building across software, robotics and research.'),
   ).toBeInTheDocument();
 });
 
@@ -44,7 +44,7 @@ test('Home explains Datum as an interdisciplinary collective, with Purpose, Phil
 
 test('mission line sits between About and Products', () => {
   renderHome();
-  const mission = screen.getByText('Software should prove its work. We build the tools that make it.');
+  const mission = screen.getByText('Ideas become experiments. Experiments become systems.');
   const about = document.getElementById('about')!;
   const projects = document.getElementById('projects')!;
   expect(about.compareDocumentPosition(mission) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();

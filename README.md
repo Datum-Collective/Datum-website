@@ -1,6 +1,6 @@
 # Datum Collective website
 
-The website for [Datum Collective](https://github.com/Datum-Collective), an independent engineering collective building open-source verification tools. Its first project is [RIFT](https://github.com/Datum-Collective/RIFT-coding-agent), a coding agent that runs your tests instead of telling you they passed.
+The website for [Datum Collective](https://github.com/Datum-Collective), a group of technically curious people building across software, robotics and research. Its first product is [RIFT](https://github.com/Datum-Collective/RIFT-coding-agent), a coding agent that runs your tests instead of telling you they passed.
 
 This repository is a redesign of the site. The work runs in three phases:
 

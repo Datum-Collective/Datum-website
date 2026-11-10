@@ -106,7 +106,7 @@ test('Footer carries the licence line and org link, and no motion switch', () =>
     </MotionProvider>,
   );
   const footer = screen.getByRole('contentinfo');
-  expect(within(footer).getByText(/Open source, MIT licensed./)).toBeInTheDocument();
+  expect(within(footer).getByText(/building across software, robotics and research/)).toBeInTheDocument();
   expect(within(footer).getByRole('link', { name: 'Code on GitHub (opens in new tab)' })).toHaveAttribute(
     'href',
     'https://github.com/Datum-Collective',
