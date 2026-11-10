@@ -1,5 +1,5 @@
 import { projects } from './projects';
-import { members } from './members';
+import { members, TEAMS } from './members';
 import { epochs } from './epochs';
 import { channels } from './channels';
 import { INSTALL_UNIX, INSTALL_WINDOWS, RIFT_RELEASES, RIFT_REPO } from './site';
@@ -9,13 +9,21 @@ test('one project: RIFT at /rift numbered /0.1', () => {
   expect(projects[0]).toMatchObject({ name: 'RIFT', number: '/0.1', href: '/rift' });
 });
 
-test('eight members, each with the role and bio from the original site', () => {
-  expect(members).toHaveLength(8);
+test('nine members in the four teams the founders set, each with a role', () => {
+  expect(members).toHaveLength(9);
   for (const m of members) {
     expect(m.role.length).toBeGreaterThan(3);
-    expect(m.bio.length).toBeGreaterThan(10);
+    expect(TEAMS).toContain(m.team);
   }
-  expect(members[0]).toMatchObject({ name: 'Shivamsh', role: 'Core systems and founder' });
+  expect(members.filter((m) => m.team === 'Founders').map((m) => m.name)).toEqual(['Shivamsh', 'Dan']);
+  expect(members.find((m) => m.handle === 'Pranav-Mesta')).toMatchObject({ role: 'Lead designer', team: 'Design and communications' });
+});
+
+test('project associations match the audit', () => {
+  const on = (p: string) => members.filter((m) => m.projects.includes(p)).map((m) => m.name.split(' ')[0]);
+  expect(on('RIFT')).toEqual(['Shivamsh', 'Dan', 'Rishikesh', 'Agrajeet']);
+  expect(on('MOSAIC')).toEqual(['Dan', 'Devjeet']);
+  expect(on('Cardamom')).toEqual(['Dan', 'Arjun', 'Ridhviraj']);
 });
 
 test('member URLs match their handles', () => {
@@ -25,8 +33,8 @@ test('member URLs match their handles', () => {
   }
 });
 
-test('members carry no invented fields (bios, commits, badges)', () => {
-  const allowed = ['name', 'handle', 'role', 'bio', 'avatarUrl', 'profileUrl'];
+test('members carry no invented fields (commits, badges)', () => {
+  const allowed = ['name', 'handle', 'role', 'team', 'projects', 'avatarUrl', 'profileUrl'];
   for (const m of members) expect(Object.keys(m).sort()).toEqual([...allowed].sort());
 });
 
@@ -39,10 +47,15 @@ test('epochs pin no version numbers', () => {
   expect(JSON.stringify(epochs)).not.toMatch(/v\d+\.\d+/);
 });
 
-test('epochs keep the original wording', () => {
-  expect(epochs[0].title).toBe('Closed-loop verification runtimes');
-  expect(epochs[0].milestones).toContain('Headless browser runtime execution with error log capture');
-  expect(epochs[1].title).toBe('Collective founding and agentic exploration');
+test('epochs carry the founders wording: MARVIN, MOSAIC, Cardamom and Emergence', () => {
+  const text = JSON.stringify(epochs);
+  for (const name of ['MARVIN', 'MOSAIC', 'Cardamom', 'Emergence', 'XERJ Corpus Hub']) expect(text).toContain(name);
+  expect(text).not.toContain('developer-first');
+  expect(epochs.map((e) => e.title)).toEqual([
+    'Expanding across software, robotics and research',
+    'Collective founding and first experiments',
+    'Deeper systems, more capable machines',
+  ]);
 });
 
 test('channels carry their original descriptions', () => {

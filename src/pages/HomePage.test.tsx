@@ -31,13 +31,14 @@ test('sections appear in order: about, products, members, epochs', () => {
   expect(ids).toEqual(['about', 'projects', 'members', 'epochs']);
 });
 
-test('Home explains Datum with the original description and Purpose, Philosophy, Structure', () => {
+test('Home explains Datum as an interdisciplinary collective, with Purpose, Philosophy, Structure', () => {
   renderHome();
   const about = screen.getByRole('region', { name: 'What Datum is' });
-  expect(within(about).getByText(/focused on autonomous systems, verification runtimes, and developer tooling/)).toBeInTheDocument();
-  for (const title of ['Verification over prediction', 'Uncompromising craft', 'Distributed guild'])
+  expect(within(about).getByText(/Some of us write software. Some build machines./)).toBeInTheDocument();
+  expect(within(about).getByText(/Across software, robotics, research and engineering/)).toBeInTheDocument();
+  for (const title of ['Follow interesting problems', 'Build, experiment, understand', 'Many disciplines, one collective'])
     expect(within(about).getByRole('heading', { level: 3, name: title })).toBeInTheDocument();
-  for (const tag of ['Focus: deterministic runtimes', 'Principle: radical transparency', 'Governance: RFC and peer review'])
+  for (const tag of ['Focus: exploration through building', 'Principle: curiosity over convention', 'Structure: independent teams, shared curiosity'])
     expect(within(about).getByText(tag)).toBeInTheDocument();
 });
 
@@ -58,10 +59,16 @@ test('hero primary goes to /rift and secondary to the members section', () => {
   expect(screen.getByRole('link', { name: 'Meet the people' })).toHaveAttribute('href', '#members');
 });
 
-test('all 8 members appear as h3 cards under the Members h2', () => {
+test('members are grouped by team (h3) with each person as an h4', () => {
   renderHome();
   const section = document.getElementById('members')!;
-  expect(within(section).getAllByRole('heading', { level: 3 })).toHaveLength(8);
+  expect(within(section).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([
+    'Founders',
+    'Development',
+    'Research',
+    'Design and communications',
+  ]);
+  expect(within(section).getAllByRole('heading', { level: 4 })).toHaveLength(9);
   expect(section.textContent).not.toMatch(/\bcommits\b|\bowner\b|\bactive\b/i);
 });
 

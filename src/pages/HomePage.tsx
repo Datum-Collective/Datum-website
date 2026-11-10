@@ -10,9 +10,9 @@ import { MemberCard } from '../components/ui/MemberCard';
 import { Disclosure } from '../components/ui/Disclosure';
 import { NextStep } from '../components/ui/NextStep';
 import { projects } from '../content/projects';
-import { members } from '../content/members';
+import { members, TEAMS } from '../content/members';
 import { epochs } from '../content/epochs';
-import { principles } from '../content/principles';
+import { ABOUT, principles } from '../content/principles';
 import { ORG_URL } from '../content/site';
 import { useLatestVersion } from '../lib/releases';
 
@@ -43,11 +43,13 @@ export const HomePage: React.FC = () => {
 
     <Section id="about">
       <SectionHeader id="about" index="01" label="About" title="What Datum is" />
-      <p className="type-lead measure mb-12 text-text-secondary">
-        Datum Collective is an independent engineering cooperative focused on autonomous systems, verification
-        runtimes, and developer tooling. We build open-source tools that validate their work against reality,
-        prioritizing deterministic testing, AST integrity, and verifiable output over generative rhetoric.
-      </p>
+      <div className="measure mb-12 space-y-4">
+        {ABOUT.map((p) => (
+          <p key={p} className="type-lead text-text-secondary">
+            {p}
+          </p>
+        ))}
+      </div>
       <div className="grid gap-6 md:grid-cols-3">
         {principles.map(({ tag, title, body, footer }) => (
           <article key={title} className="flex flex-col border border-border-strong bg-surface-1 p-6">
@@ -76,13 +78,22 @@ export const HomePage: React.FC = () => {
 
     <Section id="members">
       <SectionHeader id="members" index="03" label="Members" title="The people" />
-      <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {members.map((m) => (
-          <li key={m.handle}>
-            <MemberCard member={m} />
-          </li>
+      <div className="border-t border-border-strong">
+        {TEAMS.map((team) => (
+          <div key={team} className="grid gap-6 border-b border-border-strong py-8 md:grid-cols-12">
+            <h3 className="type-label text-text-muted md:col-span-3 md:pt-4">{team}</h3>
+            <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:col-span-9 lg:grid-cols-3">
+              {members
+                .filter((m) => m.team === team)
+                .map((m) => (
+                  <li key={m.handle}>
+                    <MemberCard member={m} />
+                  </li>
+                ))}
+            </ul>
+          </div>
         ))}
-      </ul>
+      </div>
     </Section>
 
     <Section id="epochs">
@@ -95,22 +106,34 @@ export const HomePage: React.FC = () => {
             defaultOpen={e.current}
             summary={
               <span className="block">
-                <span className={`type-label block ${e.current ? 'text-accent' : 'text-text-muted'}`}>{`${e.tag} · ${e.period}`}</span>
+                <span className={`type-label block ${e.current ? 'text-accent' : 'text-text-muted'}`}>{`${e.tag} · ${e.period} · ${e.status}`}</span>
                 <span className="type-h3 mt-1 block">{e.title}</span>
               </span>
             }
           >
-            <p className="type-body measure text-text-secondary">{e.description}</p>
-            <ul className="mt-4 space-y-2">
-              {e.milestones.map((m) => (
-                <li key={m} className="type-small flex gap-3 text-text-secondary">
-                  <span aria-hidden="true" className="text-text-muted">
-                    &gt;
-                  </span>
-                  {m}
-                </li>
+            <div className="measure space-y-4">
+              {e.description.map((p) => (
+                <p key={p} className="type-body text-text-secondary">
+                  {p}
+                </p>
               ))}
-            </ul>
+            </div>
+            {e.milestones.map((group) => (
+              <div key={group.heading} className="mt-6">
+                <p className="type-label text-text-muted">{group.heading}</p>
+                <ul className="measure mt-3 space-y-2">
+                  {group.items.map((m) => (
+                    <li key={m} className="type-small flex gap-3 text-text-secondary">
+                      <span aria-hidden="true" className="text-text-muted">
+                        &gt;
+                      </span>
+                      {m}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            {e.note && <p className="type-body measure mt-6 text-text-primary">{e.note}</p>}
           </Disclosure>
         ))}
       </div>

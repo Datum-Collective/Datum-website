@@ -18,7 +18,8 @@ const longMember: Member = {
   name: 'Agralookinforsomwthing',
   handle: 'Agralookinforsomwthing',
   role: 'Core engineer',
-  bio: 'Backend services, validation pipelines, distributed tooling.',
+  team: 'Development',
+  projects: ['RIFT', 'MOSAIC'],
   avatarUrl: 'https://github.com/Agralookinforsomwthing.png',
   profileUrl: 'https://github.com/Agralookinforsomwthing',
 };
@@ -38,7 +39,7 @@ test('MemberCard: long handle sits in a min-w-0 column with truncate', () => {
   const handle = screen.getByText('@Agralookinforsomwthing');
   expect(handle).toHaveClass('truncate');
   expect(handle.parentElement).toHaveClass('min-w-0');
-  expect(screen.getByRole('heading', { level: 3 })).toHaveClass('truncate');
+  expect(screen.getByRole('heading', { level: 4 })).toHaveClass('truncate');
 });
 
 test('MemberCard: broken avatar falls back to a monogram', () => {
@@ -76,10 +77,16 @@ test('cards have no nested interactive elements', () => {
   expect(container.querySelector('a a, a button')).toBeNull();
 });
 
-test('MemberCard shows the role and bio', () => {
+test('MemberCard shows the role and the projects the person works on', () => {
   render(<MemberCard member={longMember} />);
   expect(screen.getByText('Core engineer')).toBeInTheDocument();
-  expect(screen.getByText('Backend services, validation pipelines, distributed tooling.')).toBeInTheDocument();
+  const projects = screen.getByRole('list', { name: 'Projects' });
+  expect(within(projects).getAllByRole('listitem').map((li) => li.textContent)).toEqual(['RIFT', 'MOSAIC']);
+});
+
+test('MemberCard with no projects shows no project list', () => {
+  render(<MemberCard member={{ ...longMember, projects: [] }} />);
+  expect(screen.queryByRole('list', { name: 'Projects' })).toBeNull();
 });
 
 test('ChannelList rows show each channel description', () => {
@@ -103,7 +110,7 @@ test('card links are named by their own visible text (no aria-labelledby), and s
     expect(link).toHaveClass('after:absolute', 'after:inset-0');
   }
   expect(screen.getByRole('link', { name: 'RIFT (opens in new tab)' }).closest('h3')).not.toBeNull();
-  expect(screen.getByRole('link', { name: 'Agralookinforsomwthing (opens in new tab)' }).closest('h3')).not.toBeNull();
+  expect(screen.getByRole('link', { name: 'Agralookinforsomwthing (opens in new tab)' }).closest('h4')).not.toBeNull();
 });
 
 test('card focus ring is drawn on the link itself (no :has dependency)', () => {

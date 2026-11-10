@@ -16,7 +16,8 @@ const person = (handle: string): Member => ({
   name: handle,
   handle,
   role: 'Member',
-  bio: 'Builds things.',
+  team: 'Development',
+  projects: [],
   avatarUrl: `https://github.com/${handle}.png`,
   profileUrl: `https://github.com/${handle}`,
 });

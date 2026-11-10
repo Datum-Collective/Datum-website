@@ -377,3 +377,12 @@ Founder review: Home should explain what Datum is, and RIFT should read as one p
 - **RIFT page:** labelled as a Datum product; its people link goes to `/#members`.
 - **`/collective` is retired:** Netlify answers `/collective` with a 301 to `/`; the browser keeps any fragment, so `/collective#members` lands on `/#members`. `/#principles` forwards to `/#about`. Old one-page anchors `#about`, `#members` and `#epochs` now exist on Home again, so they are no longer forwarded.
 - Sitemap, canonicals and share images cover `/`, `/rift` and `/contact`.
+
+## Revision 5 (2026-11-10): founders' audit
+
+Content now follows the founders' audit, which corrects Datum's identity from a software-verification lab to an interdisciplinary collective (software, robotics, research).
+
+- **Logo:** the binary chevron's glyph grid was too tight horizontally (3 units between columns, 5 between rows), so characters overlapped and the mark looked pinched. Columns now sit 4 units apart around the centre. The favicon keeps a margin inside its tile; app icons and share images were re-rendered.
+- **About:** the intro and the Purpose / Philosophy / Structure cards use the audit's wording.
+- **Members:** grouped by team (Founders, Development, Research, Design and communications) as h3 rows; each person appears once, with their role and the projects they work on (RIFT, MOSAIC, Cardamom) in place of the old bios. Pranav Mesta and Deepak's roles are added.
+- **Epochs:** rewritten to include MARVIN, MOSAIC, Cardamom and the Emergence contribution to the XERJ Corpus Hub. Each epoch shows tag, period and status; milestone lists can be grouped under headings, with an optional closing line.
