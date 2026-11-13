@@ -1,6 +1,6 @@
 import { act, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { MotionProvider } from '../../context/MotionContext';
+import { MotionProvider, useMotion } from '../../context/MotionContext';
 import { LOGO_GLYPHS } from '../logoGlyphs';
 import { Opening, type FieldLoader } from './Opening';
 import { T } from './timeline';
@@ -130,6 +130,40 @@ describe('Opening', () => {
     frame(2);
     expect(overlay(container)).not.toBeNull();
     frame(T.end + 0.01);
+    expect(overlay(container)).toBeNull();
+  });
+
+  it('a scroll the browser makes itself (restoration, #hash) does not skip the opening', async () => {
+    const { container } = mount({ play: true });
+    await flushImport();
+    frame(0);
+    frame(0.5);
+    act(() => {
+      window.dispatchEvent(new Event('scroll'));
+    });
+    frame(T.part - 0.1);
+    expect(container.querySelector<HTMLElement>('[data-opening]')!.style.maskImage).toBe('');
+    expect(wheel().defaultPrevented).toBe(true);
+  });
+
+  it('turning motion off mid-play ends it for good: turning it back on does not replay', async () => {
+    let setPref: (p: 'on' | 'off') => void = () => {};
+    const Switch = () => {
+      setPref = useMotion().setPreference;
+      return null;
+    };
+    const { container } = render(
+      <MotionProvider>
+        <Switch />
+        <Opening play loadField={loadField} />
+      </MotionProvider>,
+    );
+    await flushImport();
+    frame(0);
+    frame(1);
+    act(() => setPref('off'));
+    expect(overlay(container)).toBeNull();
+    act(() => setPref('on'));
     expect(overlay(container)).toBeNull();
   });
 

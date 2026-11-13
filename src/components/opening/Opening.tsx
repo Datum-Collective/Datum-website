@@ -8,7 +8,8 @@ import { T, appearAt, glintAt, glyphAt, nameAt, partAt, rowOf, settleTimes } fro
 type Kit = typeof import('asciify-engine/kit');
 export type FieldLoader = () => Promise<Pick<Kit, 'fieldBackground'>>;
 
-const loadAsciify: FieldLoader = () => import('asciify-engine/kit');
+// Destructured at the import so the bundler ships only fieldBackground's part of the kit.
+const loadAsciify: FieldLoader = () => import('asciify-engine/kit').then(({ fieldBackground }) => ({ fieldBackground }));
 
 const SETTLE = settleTimes(LOGO_GLYPHS);
 const ROWS = LOGO_GLYPHS.map(rowOf);
@@ -45,6 +46,11 @@ export const Opening: React.FC<OpeningProps> = ({ play, loadField = loadAsciify 
   const markRef = useRef<HTMLDivElement>(null);
   const nameRef = useRef<HTMLDivElement>(null);
   const active = wanted && motionEnabled && !done;
+
+  // Motion off ends the opening for good, so switching it back on never starts one mid-visit.
+  useEffect(() => {
+    if (!motionEnabled) setDone(true);
+  }, [motionEnabled]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -87,7 +93,6 @@ export const Opening: React.FC<OpeningProps> = ({ play, loadField = loadAsciify 
       ['touchmove', onWheel, { capture: true, passive: false }],
       ['wheel', onWheel, { capture: true, passive: false }],
       ['keydown', onKey as EventListener, { capture: true }],
-      ['scroll', onInput, { capture: true, passive: true }],
     ];
     listeners.forEach(([type, fn, opts]) => window.addEventListener(type, fn, opts));
 
