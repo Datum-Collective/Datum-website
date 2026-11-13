@@ -41,6 +41,7 @@ export const Opening: React.FC<OpeningProps> = ({ play, loadField = loadAsciify 
   const rootRef = useRef<HTMLDivElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const logoRef = useRef<SVGSVGElement>(null);
+  const logoWrapRef = useRef<HTMLDivElement>(null);
   const markRef = useRef<HTMLDivElement>(null);
   const nameRef = useRef<HTMLDivElement>(null);
   const active = wanted && motionEnabled && !done;
@@ -135,6 +136,8 @@ export const Opening: React.FC<OpeningProps> = ({ play, loadField = loadAsciify 
         if (markRef.current) markRef.current.style.opacity = String(1 - p);
       }
       root.style.pointerEvents = t >= T.part ? 'none' : '';
+      // The logo stays hidden until its glyphs carry this frame's state, so the finished mark never flashes first.
+      if (logoWrapRef.current) logoWrapRef.current.style.visibility = '';
     };
 
     const tick = (ms: number) => {
@@ -176,7 +179,11 @@ export const Opening: React.FC<OpeningProps> = ({ play, loadField = loadAsciify 
     >
       <div ref={boxRef} className="flex -translate-y-[4vh] flex-col items-center px-8 py-6">
         <div ref={markRef} className="flex flex-col items-center">
-          <div style={{ width: 'min(46vmin, 420px)', height: 'min(46vmin, 420px)' }}>
+          <div
+            ref={logoWrapRef}
+            data-opening-logo=""
+            style={{ width: 'min(72vw, 46vh, 420px)', height: 'min(72vw, 46vh, 420px)', visibility: 'hidden' }}
+          >
             <DatumLogo ref={logoRef} size="100%" />
           </div>
           <div

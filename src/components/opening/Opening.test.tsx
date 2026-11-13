@@ -133,6 +133,14 @@ describe('Opening', () => {
     expect(overlay(container)).toBeNull();
   });
 
+  it('does not show the finished logo before the first frame', () => {
+    const { container } = mount({ play: true });
+    const logo = container.querySelector<HTMLElement>('[data-opening-logo]')!;
+    expect(logo.style.visibility).toBe('hidden');
+    frame(0);
+    expect(logo.style.visibility).toBe('');
+  });
+
   it('starts its clock on the first frame, not on mount', async () => {
     const { container } = mount({ play: true });
     await flushImport();
