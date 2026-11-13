@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useMotion } from '../../context/MotionContext';
 import { DatumLogo } from '../DatumLogo';
+import { fallbackSea, type Sea } from './fallbackSea';
 import { LOGO_GLYPHS } from '../logoGlyphs';
 import { shouldPlayOpening } from './shouldPlay';
 import { T, appearAt, glintAt, glyphAt, nameAt, partAt, rowOf, settleTimes } from './timeline';
@@ -58,7 +59,13 @@ export const Opening: React.FC<OpeningProps> = ({ play, loadField = loadAsciify 
     if (!active || !root || texts.length !== LOGO_GLYPHS.length) return;
 
     let cancelled = false;
-    let field: { destroy(): void } | null = null;
+    let field: { readonly supported: boolean; destroy(): void } | null = null;
+    let sea: Sea | null = null;
+    // asciify draws only on a real GPU; anywhere else (no WebGL2, software rendering, blocked, offline) the sea is ours.
+    const ownSea = () => {
+      if (cancelled || sea) return;
+      sea = fallbackSea(root, boxRef.current);
+    };
     let raf = 0;
     let start: number | null = null; // seconds; set on the first frame
     let lastNow = 0;
@@ -106,10 +113,9 @@ export const Opening: React.FC<OpeningProps> = ({ play, loadField = loadAsciify 
           lazy: false,
           reducedMotion: false,
         });
+        if (!field.supported) ownSea();
       })
-      .catch(() => {
-        // No sea (offline, blocked, no WebGL2): the opening plays on the plain ground.
-      });
+      .catch(ownSea);
 
     const shown = texts.map(() => '');
     const draw = () => {
@@ -153,6 +159,7 @@ export const Opening: React.FC<OpeningProps> = ({ play, loadField = loadAsciify 
         lastNow = now;
         t = now - start;
         if (t >= T.end) return finish();
+        if (field && !field.supported) ownSea();
         draw();
         raf = requestAnimationFrame(tick);
       } catch {
@@ -170,6 +177,7 @@ export const Opening: React.FC<OpeningProps> = ({ play, loadField = loadAsciify 
       } catch {
         // The field is gone with the overlay either way.
       }
+      sea?.destroy();
     };
   }, [active, loadField]);
 

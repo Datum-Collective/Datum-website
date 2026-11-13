@@ -175,6 +175,53 @@ describe('Opening', () => {
     expect(logo.style.visibility).toBe('');
   });
 
+  describe('when the GPU sea cannot draw', () => {
+    const ctx = new Proxy({}, { get: (_, k) => (k === 'measureText' ? () => ({ width: 8 }) : () => {}) });
+    beforeEach(() => {
+      vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(ctx as never);
+    });
+    afterEach(() => vi.restoreAllMocks());
+    const sea = (c: HTMLElement) => c.querySelector('[data-opening] canvas[data-opening-sea]');
+
+    it('draws its own sea when the kit reports no WebGL2 or a software renderer', async () => {
+      const unsupported: FieldLoader = () =>
+        Promise.resolve({ fieldBackground: () => ({ supported: false, destroy }) } as never);
+      const { container } = mount({ play: true, loadField: unsupported });
+      await flushImport();
+      frame(0);
+      expect(sea(container)).not.toBeNull();
+    });
+
+    it('draws its own sea when the kit fails to load', async () => {
+      const { container } = mount({ play: true, loadField: () => Promise.reject(new Error('offline')) });
+      await flushImport();
+      frame(0);
+      expect(sea(container)).not.toBeNull();
+      frame(T.end + 0.01);
+      expect(overlay(container)).toBeNull();
+    });
+
+    it('draws its own sea when the kit loses its field after mounting', async () => {
+      const handle = { supported: true, destroy };
+      const flaky: FieldLoader = () => Promise.resolve({ fieldBackground: () => handle } as never);
+      const { container } = mount({ play: true, loadField: flaky });
+      await flushImport();
+      frame(0);
+      expect(sea(container)).toBeNull();
+      handle.supported = false;
+      frame(0.1);
+      expect(sea(container)).not.toBeNull();
+    });
+
+    it('keeps the kit sea when it works', async () => {
+      const { container } = mount({ play: true });
+      await flushImport();
+      frame(0);
+      frame(1);
+      expect(sea(container)).toBeNull();
+    });
+  });
+
   it('starts its clock on the first frame, not on mount', async () => {
     const { container } = mount({ play: true });
     await flushImport();
