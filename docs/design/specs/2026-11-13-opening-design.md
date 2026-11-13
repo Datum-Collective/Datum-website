@@ -31,7 +31,7 @@ Datum's site should land like an art piece for someone arriving for the first ti
 | 0 – 0.5 | The sea: Asciify's drifting character ground fills the screen. |
 | 0.5 – 1.3 | Reels spin: the logo's shape appears with every one of its 112 positions cycling through `0–9 # % * + =`, dim. |
 | 1.3 – 2.6 | Reels stop from the tip downwards, each landing on the real glyph and colour with a 0.18 s amber flash. Reels slow down before they stop. |
-| 2.5 – 3.1 | `DATUM` rolls in beneath the logo the same way, letter by letter. |
+| 0.5 – 2.6 | `DATUM` spins beneath the logo from its first appearance and lands with it, letter by letter, left to right, each letter flashing amber as it stops. |
 | 3.1 – 3.6 | One amber glint runs down the finished logo. |
 | 3.6 – 4.5 | The sea parts: a circular opening grows from the centre and the page shows through. Then the opening is removed. |
 

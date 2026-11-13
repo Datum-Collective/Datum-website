@@ -117,6 +117,9 @@ describe('Opening', () => {
     const changed = texts.filter((n, i) => n.textContent !== LOGO_GLYPHS[i].ch).length;
     expect(changed).toBeGreaterThan(40);
     expect(texts[0].style.fill).not.toBe('');
+    const name = container.querySelector('[data-opening-name]')!;
+    expect(name.textContent).toHaveLength(5);
+    expect(name.textContent).not.toBe('DATUM');
   });
 
   it('asciify failing to load still completes the opening without throwing', async () => {

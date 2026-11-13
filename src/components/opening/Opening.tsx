@@ -133,9 +133,15 @@ export const Opening: React.FC<OpeningProps> = ({ play, loadField = loadAsciify 
         node.style.fill = fill;
         node.style.opacity = opacity;
       }
-      if (nameRef.current) {
-        const name = nameAt(t);
-        if (nameRef.current.textContent !== name) nameRef.current.textContent = name;
+      const letters = nameRef.current?.children;
+      if (letters) {
+        nameAt(t).forEach(({ ch, state }, i) => {
+          const node = letters[i] as HTMLElement | undefined;
+          if (!node) return;
+          if (node.textContent !== ch) node.textContent = ch;
+          node.style.color = state === 'flash' ? ACCENT : state === 'spinning' ? SPIN_FILL : '';
+          node.style.opacity = state === 'hidden' ? '0' : state === 'spinning' ? (0.35 * appearAt(t)).toFixed(3) : '';
+        });
       }
       const p = partAt(t);
       if (p > 0) {
@@ -204,7 +210,13 @@ export const Opening: React.FC<OpeningProps> = ({ play, loadField = loadAsciify 
             data-opening-name=""
             className="mt-[2vmin] h-[1.5em] font-mono font-medium text-text-primary"
             style={{ fontSize: 'clamp(14px, 2.4vmin, 22px)', letterSpacing: '0.5em', paddingLeft: '0.5em' }}
-          />
+          >
+            {[...'DATUM'].map((letter, i) => (
+              <span key={i} style={{ opacity: 0 }}>
+                {letter}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </div>

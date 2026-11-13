@@ -7,8 +7,6 @@ export const T = {
   settleFrom: 1.3,
   settleTo: 2.6,
   flash: 0.18,
-  nameFrom: 2.5,
-  nameTo: 3.1,
   glint: 3.1,
   part: 3.6,
   partDur: 0.9,
@@ -72,14 +70,16 @@ export function glyphAt(t: number, glyph: LogoGlyph, settle: number, seed: numbe
 /** How visible the spinning logo is, 0 to 1. */
 export const appearAt = (t: number): number => clamp01((t - T.appear) / T.appearDur);
 
-/** The name under the logo: empty, then five reels that stop left to right on DATUM. */
-export function nameAt(t: number): string {
-  if (t < T.nameFrom) return '';
-  const step = (T.nameTo - T.nameFrom) / NAME.length;
+/** When each letter of the name stops: left to right, evenly across the logo's settle window, M with the logo's base. */
+const NAME_STOPS = [...NAME].map((_, i) => T.settleFrom + ((i + 1) / NAME.length) * (T.settleTo - T.settleFrom));
+
+/** The name under the logo: five reels that spin with the logo from its first appearance and stop left to right on DATUM. */
+export function nameAt(t: number): { ch: string; state: GlyphState }[] {
   return [...NAME].map((letter, i) => {
-    const stop = T.nameFrom + (i + 1) * step;
-    return t >= stop ? letter : reelChar(t, stop, 1000 + i);
-  }).join('');
+    const stop = NAME_STOPS[i];
+    if (t >= stop) return { ch: letter, state: t < stop + T.flash ? 'flash' : 'settled' };
+    return { ch: reelChar(t, stop, 1000 + i), state: t < T.appear ? 'hidden' : 'spinning' };
+  });
 }
 
 /** How far the sea has parted, 0 to 1, eased. */

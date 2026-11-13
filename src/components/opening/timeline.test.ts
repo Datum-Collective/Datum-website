@@ -68,17 +68,28 @@ describe('opening timeline', () => {
     expect(glyphAt(s + 0.19, g, s, 5)).toEqual({ ch: g.ch, state: 'settled' });
   });
 
-  it('nameAt is empty before nameFrom and DATUM after nameTo', () => {
-    expect(nameAt(T.nameFrom - 0.01)).toBe('');
-    expect(nameAt(T.nameFrom + 0.05)).toHaveLength(5);
-    expect(nameAt(T.nameTo)).toBe('DATUM');
-    expect(nameAt(T.end)).toBe('DATUM');
+  const word = (t: number) => nameAt(t).map((l) => l.ch).join('');
+
+  it('the name spins with the logo: hidden before appear, five spinning reels from appear on', () => {
+    expect(nameAt(T.appear - 0.01).every((l) => l.state === 'hidden')).toBe(true);
+    const spinning = nameAt(T.appear + 0.05);
+    expect(spinning).toHaveLength(5);
+    expect(spinning.every((l) => l.state === 'spinning')).toBe(true);
   });
 
-  it('the name lands letter by letter, left to right', () => {
-    const mid = nameAt(T.nameFrom + (T.nameTo - T.nameFrom) * 0.5);
-    expect(mid.slice(0, 2)).toBe('DA');
-    expect(mid.slice(3)).not.toBe('UM');
+  it('the name lands letter by letter, left to right, inside the logo settle window', () => {
+    expect(nameAt(T.settleFrom - 0.01).every((l) => l.state === 'spinning')).toBe(true);
+    const mid = nameAt((T.settleFrom + T.settleTo) / 2);
+    expect(mid.slice(0, 2).map((l) => l.ch).join('')).toBe('DA');
+    expect(mid.slice(3).some((l) => l.state === 'spinning')).toBe(true);
+    expect(word(T.settleTo)).toBe('DATUM');
+    expect(word(T.end)).toBe('DATUM');
+  });
+
+  it('each letter flashes for 0.18 s as it lands, like the logo', () => {
+    const last = nameAt(T.settleTo)[4];
+    expect(last).toEqual({ ch: 'M', state: 'flash' });
+    expect(nameAt(T.settleTo + T.flash + 0.01)[4]).toEqual({ ch: 'M', state: 'settled' });
   });
 
   it('partAt is 0 before part and 1 at end', () => {
