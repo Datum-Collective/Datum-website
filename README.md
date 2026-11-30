@@ -8,6 +8,11 @@ This repository is a redesign of the site. The work runs in three phases:
 2. **Information architecture**: page structure, section order and content. *(done)*
 3. **Fixes and polish**: real data, accessibility, performance and final QA. *(done)*
 
+## Project Leads
+
+- **Pranav Mesta**
+- **Rishikesh Yadav**
+
 ## Stack
 
 - React 19, TypeScript, Vite
