@@ -1,5 +1,5 @@
 /** Pages listed in the sitemap. The style guide and 404 are deliberately absent. */
-export const PUBLIC_PAGES = ['/', '/rift', '/collective', '/contact'];
+export const PUBLIC_PAGES = ['/', '/rift', '/contact'];
 
 const trimOrigin = (siteUrl: string) => siteUrl.replace(/\/$/, '');
 

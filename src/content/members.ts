@@ -1,22 +1,27 @@
-import type { Member } from '../types/content';
+import type { Member, Team } from '../types/content';
 
-// Roles and bios as written on the original site by the team.
-const member = (name: string, handle: string, role: string, bio: string): Member => ({
+// Roles, teams and project associations as set by the founders (Nov 2026 audit).
+const member = (name: string, handle: string, role: string, team: Team, projects: string[] = []): Member => ({
   name,
   handle,
   role,
-  bio,
+  team,
+  projects,
   avatarUrl: `https://github.com/${handle}.png`,
   profileUrl: `https://github.com/${handle}`,
 });
 
+/** Display order of the teams on Home. */
+export const TEAMS: Team[] = ['Founders', 'Development', 'Research', 'Design and communications'];
+
 export const members: Member[] = [
-  member('Shivamsh', 'shiv207', 'Core systems and founder', 'Agent runtime harness, deterministic testing protocols, verification loop toolchains.'),
-  member('Dan', 'danvraz', 'Core research and systems', 'Agent runtime, feedback loop orchestration, developer experience.'),
-  member('Rishikesh Yadav', 'rishikeshyadavv', 'Core engineer and systems', 'Autonomous systems, frontend architecture, interactive tooling.'),
-  member('Devjeet Singh', 'Dev-dub', 'Core engineer', 'System integrations, AST pipelines, test infrastructure.'),
-  member('Arjun Nasalwai', 'kaiser-alsiphet', 'Core engineer', 'Infrastructure, tooling runtimes, compiler interfaces.'),
-  member('Ridhviraj', 'ridhvi77', 'Core research', 'Agent evaluation, synthetic test harnesses, model grounding.'),
-  member('Agralookinforsomwthing', 'Agralookinforsomwthing', 'Core engineer', 'Backend services, validation pipelines, distributed tooling.'),
-  member('Pdeeppyy', 'Pdeeppyy', 'Engineer and contributor', 'OpenCode modules, runtime tooling, developer workflows.'),
+  member('Shivamsh', 'shiv207', 'Co-founder · Development lead', 'Founders', ['RIFT']),
+  member('Dan', 'danvraz', 'Co-founder · Research lead', 'Founders', ['RIFT', 'MOSAIC', 'Cardamom']),
+  member('Rishikesh Yadav', 'rishikeshyadavv', 'Software developer', 'Development', ['RIFT']),
+  member('Agrajeet', 'Agralookinforsomwthing', 'Principal engineer', 'Development', ['RIFT']),
+  member('Devjeet Singh', 'Dev-dub', 'Core research', 'Research', ['MOSAIC']),
+  member('Arjun Nasalwai', 'kaiser-alsiphet', 'Core research', 'Research', ['Cardamom']),
+  member('Ridhviraj', 'ridhvi77', 'Core research', 'Research', ['Cardamom']),
+  member('Pranav Mesta', 'Pranav-Mesta', 'Lead designer', 'Design and communications'),
+  member('Deepak', 'Pdeeppyy', 'Content and socials', 'Design and communications'),
 ];

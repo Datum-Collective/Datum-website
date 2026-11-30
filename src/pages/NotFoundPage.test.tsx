@@ -12,7 +12,7 @@ test('has the 404 heading and three internal recovery links', () => {
   );
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent("This page doesn't exist");
   const links = within(screen.getByRole('list', { name: 'Where to go instead' })).getAllByRole('link');
-  expect(links.map((l) => l.getAttribute('href'))).toEqual(['/', '/rift', '/collective']);
+  expect(links.map((l) => l.getAttribute('href'))).toEqual(['/', '/rift', '/contact']);
   for (const l of links) expect(l).not.toHaveAttribute('target');
 });
 

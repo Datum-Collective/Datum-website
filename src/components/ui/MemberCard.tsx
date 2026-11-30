@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Card, CardLink } from './Card';
+import { Tag } from './Tag';
 import type { Member } from '../../types/content';
 
 export const MemberCard: React.FC<{ member: Member }> = ({ member }) => {
@@ -27,17 +28,25 @@ export const MemberCard: React.FC<{ member: Member }> = ({ member }) => {
           />
         )}
         <div className="min-w-0">
-          <h3 className="type-h4 truncate text-text-primary">
+          <h4 className="type-h4 truncate text-text-primary">
             <CardLink href={member.profileUrl} external>
               {member.name}
             </CardLink>
-          </h3>
+          </h4>
           <p className="type-small truncate text-text-muted">{`@${member.handle}`}</p>
         </div>
       </div>
       <div className="border-t border-border pt-3">
         <p className="type-label text-accent">{member.role}</p>
-        <p className="type-small mt-2 text-text-secondary">{member.bio}</p>
+        {member.projects.length > 0 && (
+          <ul aria-label="Projects" className="mt-3 flex flex-wrap gap-2">
+            {member.projects.map((p) => (
+              <li key={p}>
+                <Tag>{p}</Tag>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </Card>
   );

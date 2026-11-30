@@ -14,10 +14,17 @@
   status = 200
   force = true
 
+# The Collective page became Home. Browsers keep the fragment, so /collective#members lands on /#members.
 [[redirects]]
   from = "/collective"
-  to = "/collective/index.html"
-  status = 200
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/collective/*"
+  to = "/"
+  status = 301
   force = true
 
 [[redirects]]

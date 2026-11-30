@@ -8,11 +8,17 @@ import { defineConfig, type Plugin } from 'vite';
 import { PUBLIC_PAGES, absolutizeSocialUrls, buildRobots, buildSitemap } from './src/lib/seo';
 import { fontPreloadTags } from './src/lib/fontPreload';
 
-const PAGES = ['rift', 'collective', 'contact'];
+const PAGES = ['rift', 'contact'];
 
-/** Serves /rift and /collective without a trailing slash, matching the Netlify rewrites in netlify.toml. */
-const rewriteCleanUrls = (req: IncomingMessage, _res: ServerResponse, next: () => void) => {
+/** Serves /rift and /contact without a trailing slash and retires /collective, matching netlify.toml. */
+const rewriteCleanUrls = (req: IncomingMessage, res: ServerResponse, next: () => void) => {
   const [pathname, query] = (req.url ?? '/').split('?');
+  if (/^\/collective\/?$/.test(pathname)) {
+    res.statusCode = 301;
+    res.setHeader('Location', '/');
+    res.end();
+    return;
+  }
   if (PAGES.includes(pathname.replace(/^\//, ''))) req.url = `${pathname}/${query ? `?${query}` : ''}`;
   next();
 };
@@ -90,7 +96,6 @@ export default defineConfig(() => {
         input: {
           main: path.resolve(__dirname, 'index.html'),
           rift: path.resolve(__dirname, 'rift/index.html'),
-          collective: path.resolve(__dirname, 'collective/index.html'),
           contact: path.resolve(__dirname, 'contact/index.html'),
           notFound: path.resolve(__dirname, '404.html'),
           system: path.resolve(__dirname, 'system.html'),

@@ -61,11 +61,11 @@ test('version tag appears when releases load', async () => {
   await within(container.querySelector('[data-intro]') as HTMLElement).findByText('v0.4.0');
 });
 
-test('ends with the install action and a link to the collective', () => {
+test('ends with the install action and a link to the people', () => {
   offline();
   renderRift();
   expect(screen.getByRole('button', { name: 'Copy install command' })).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'Meet the people behind RIFT' })).toHaveAttribute('href', '/collective');
+  expect(screen.getByRole('link', { name: 'Meet the people behind RIFT' })).toHaveAttribute('href', '/#members');
 });
 
 test('rift/index.html has the right title and entry', () => {

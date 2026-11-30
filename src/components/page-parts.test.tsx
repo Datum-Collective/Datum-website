@@ -2,7 +2,6 @@ import { render, screen, within } from '@testing-library/react';
 import { MotionProvider } from '../context/MotionContext';
 import { PageShell } from './layout/PageShell';
 import { ProjectIndex } from './ui/ProjectIndex';
-import { PeopleRow } from './ui/PeopleRow';
 import { NextStep } from './ui/NextStep';
 import type { Member, Project } from '../types/content';
 
@@ -17,7 +16,8 @@ const person = (handle: string): Member => ({
   name: handle,
   handle,
   role: 'Member',
-  bio: 'Builds things.',
+  team: 'Development',
+  projects: [],
   avatarUrl: `https://github.com/${handle}.png`,
   profileUrl: `https://github.com/${handle}`,
 });
@@ -52,12 +52,6 @@ test('ProjectIndex row is one internal link named by the project', () => {
 test('ProjectIndex renders one row per project', () => {
   render(<ProjectIndex projects={[project('/0.1', 'RIFT'), project('/0.2', 'Next')]} />);
   expect(screen.getAllByRole('listitem')).toHaveLength(2);
-});
-
-test('PeopleRow caption counts the members passed in', () => {
-  render(<PeopleRow members={[person('a'), person('b'), person('c')]} />);
-  expect(screen.getByText('3 engineers, building in the open.')).toBeInTheDocument();
-  expect(within(screen.getByRole('list', { name: 'Members' })).getAllByRole('img')).toHaveLength(3);
 });
 
 test('NextStep renders exactly one primary action', () => {

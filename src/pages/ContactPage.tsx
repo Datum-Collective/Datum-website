@@ -39,7 +39,7 @@ export const ContactPage: React.FC = () => (
       <NextStep
         className="mt-10"
         primary={{ label: 'Open a pull request', href: `${RIFT_REPO}/pulls`, external: true }}
-        secondary={{ label: 'Meet the collective', href: '/collective' }}
+        secondary={{ label: 'Meet the people', href: '/#members' }}
       />
     </Section>
   </PageShell>

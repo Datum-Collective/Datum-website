@@ -10,7 +10,6 @@ import { Footer } from './Footer';
 const siteItems = [
   { label: 'Home', href: '/' },
   { label: 'RIFT', href: '/rift' },
-  { label: 'Collective', href: '/collective' },
   { label: 'Contact', href: '/contact' },
 ];
 const items = siteItems;
@@ -107,7 +106,7 @@ test('Footer carries the licence line and org link, and no motion switch', () =>
     </MotionProvider>,
   );
   const footer = screen.getByRole('contentinfo');
-  expect(within(footer).getByText(/Open source, MIT licensed./)).toBeInTheDocument();
+  expect(within(footer).getByText(/building across software, robotics and research/)).toBeInTheDocument();
   expect(within(footer).getByRole('link', { name: 'Code on GitHub (opens in new tab)' })).toHaveAttribute(
     'href',
     'https://github.com/Datum-Collective',
@@ -121,7 +120,7 @@ test('desktop nav links keep a 44px hit area below 1024px', () => {
   for (const link of within(desktop).getAllByRole('link')) expect(link).toHaveClass('min-h-11', 'lg:min-h-8');
 });
 
-test.each(['/', '/rift', '/collective', '/contact'])('on %s exactly that page item is underlined', (page) => {
+test.each(['/', '/rift', '/contact'])('on %s exactly that page item is underlined', (page) => {
   render(
     <MotionProvider>
       <Nav items={siteItems} current={page} />
@@ -171,7 +170,7 @@ test('footer site links are internal', () => {
     </MotionProvider>,
   );
   const site = screen.getByRole('navigation', { name: 'Site' });
-  expect(within(site).getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual(['/', '/rift', '/collective', '/contact']);
+  expect(within(site).getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual(['/', '/rift', '/contact']);
   for (const l of within(site).getAllByRole('link')) expect(l).not.toHaveAttribute('target');
 });
 
@@ -201,7 +200,7 @@ test('footer links rest white and turn gold only on hover', () => {
     </MotionProvider>,
   );
   const links = within(screen.getByRole('contentinfo')).getAllByRole('link');
-  expect(links.length).toBeGreaterThanOrEqual(10);
+  expect(links.length).toBeGreaterThanOrEqual(9);
   for (const l of links) {
     expect(l).toHaveClass('text-text-primary', 'hover:text-accent');
     expect(l).not.toHaveClass('text-accent', 'text-text-secondary');

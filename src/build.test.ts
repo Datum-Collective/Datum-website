@@ -20,16 +20,15 @@ beforeAll(async () => {
 }, 120_000);
 afterAll(() => rmSync(outDir, { recursive: true, force: true }));
 
-test('ships a sitemap with the four public pages and a robots file pointing at it', () => {
+test('ships a sitemap with the three public pages and a robots file pointing at it', () => {
   const locs = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  expect(locs).toEqual([`${ORIGIN}/`, `${ORIGIN}/rift`, `${ORIGIN}/collective`, `${ORIGIN}/contact`]);
+  expect(locs).toEqual([`${ORIGIN}/`, `${ORIGIN}/rift`, `${ORIGIN}/contact`]);
   expect(read('robots.txt')).toContain(`Sitemap: ${ORIGIN}/sitemap.xml`);
 });
 
 test.each([
   ['index.html', '/'],
   ['rift/index.html', '/rift'],
-  ['collective/index.html', '/collective'],
   ['contact/index.html', '/contact'],
 ])('%s has its canonical, og:url and absolute share image', (file, path) => {
   const html = read(file);

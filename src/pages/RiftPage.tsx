@@ -90,7 +90,7 @@ export const RiftPage: React.FC = () => {
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <Label accent cursor as="p" className="mb-6">
-                /0.1 Project
+                /0.1 Datum product
               </Label>
               <h1 className="type-display text-text-primary">RIFT</h1>
               <p className="type-h3 mt-4 text-text-primary">
@@ -193,7 +193,7 @@ export const RiftPage: React.FC = () => {
         <Container className="py-16 md:py-24">
           <div className="flex flex-wrap items-start gap-4">
             <CopyInstall />
-            <Button href="/collective">Meet the people behind RIFT</Button>
+            <Button href="/#members">Meet the people behind RIFT</Button>
           </div>
           <p className="type-small mt-8 text-text-muted">
             RIFT is a fork of{' '}

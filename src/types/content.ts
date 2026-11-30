@@ -8,11 +8,15 @@ export interface Project {
   href: string;
 }
 
+export type Team = 'Founders' | 'Development' | 'Research' | 'Design and communications';
+
 export interface Member {
   name: string;
   handle: string;
   role: string;
-  bio: string;
+  team: Team;
+  /** Projects this person works on, e.g. RIFT, MOSAIC, Cardamom. */
+  projects: string[];
   avatarUrl: string;
   profileUrl: string;
 }
@@ -30,7 +34,12 @@ export interface Epoch {
   tag: string;
   title: string;
   period: string;
+  status: string;
   current: boolean;
-  description: string;
-  milestones: string[];
+  /** Paragraphs. */
+  description: string[];
+  /** Milestone lists, each under its own heading. */
+  milestones: { heading: string; items: string[] }[];
+  /** Closing line after the lists. */
+  note?: string;
 }
